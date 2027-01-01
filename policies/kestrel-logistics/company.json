@@ -1,0 +1,17 @@
+{
+  "company_id": "kestrel-logistics",
+  "company_name": "Kestrel Logistics Systems",
+  "synthetic": true,
+  "industry": "Global Supply Chain & Fleet Telemetry SaaS",
+  "stage": "Mid-Market (~110 employees)",
+  "hosting": "Azure (West Europe & East US) + IoT Edge Gateways",
+  "posture_summary": "Mid-market fleet & logistics SaaS on Microsoft Azure with ISO 27001:2022 certification (no SOC 2 report yet), IoT device mutual-TLS certificates, quarterly vulnerability scans, 7-day critical patch SLA, 14-day backup retention, and 72-hour breach notice.",
+  "policy_files": [
+    "policies/kestrel-logistics/SEC.md",
+    "policies/kestrel-logistics/AC.md",
+    "policies/kestrel-logistics/PRV.md",
+    "policies/kestrel-logistics/IR.md",
+    "policies/kestrel-logistics/VRM.md"
+  ],
+  "total_sections": 52
+}

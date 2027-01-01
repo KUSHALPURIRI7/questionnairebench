@@ -1,0 +1,17 @@
+{
+  "company_id": "heliovault-cloud",
+  "company_name": "Heliovault Cloud Ltd.",
+  "synthetic": true,
+  "industry": "Developer Infrastructure & Secrets Management SaaS",
+  "stage": "Seed / Series A (~28 employees)",
+  "hosting": "GCP (us-central1 primary) + Cloudflare edge",
+  "posture_summary": "Security-first developer startup with envelope encryption, TLS 1.3, hardware MFA, and SOC 2 Type I completed, but SOC 2 Type II in progress and NO ISO 27001 certification, NO dedicated DPO, 48-hour breach SLA, and tiered audit log retention.",
+  "policy_files": [
+    "policies/heliovault-cloud/SEC.md",
+    "policies/heliovault-cloud/AC.md",
+    "policies/heliovault-cloud/PRV.md",
+    "policies/heliovault-cloud/IR.md",
+    "policies/heliovault-cloud/VRM.md"
+  ],
+  "total_sections": 52
+}

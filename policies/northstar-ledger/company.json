@@ -1,0 +1,17 @@
+{
+  "company_id": "northstar-ledger",
+  "company_name": "Northstar Ledger Inc.",
+  "synthetic": true,
+  "industry": "B2B Cloud Accounting & Payroll SaaS",
+  "stage": "Growth (Series B, ~180 employees)",
+  "hosting": "AWS (us-east-1 primary, eu-central-1 EU data residency)",
+  "posture_summary": "Mature enterprise SaaS with SOC 2 Type II and ISO 27001:2022 certifications, 24-hour breach notification SLA, SAML/OIDC SSO, annual third-party penetration testing, and 7-year financial record retention.",
+  "policy_files": [
+    "policies/northstar-ledger/SEC.md",
+    "policies/northstar-ledger/AC.md",
+    "policies/northstar-ledger/PRV.md",
+    "policies/northstar-ledger/IR.md",
+    "policies/northstar-ledger/VRM.md"
+  ],
+  "total_sections": 52
+}

@@ -1,0 +1,30 @@
+{
+  "benchmark": "QuestionnaireBench",
+  "version": "1.0.0",
+  "updated_at": "2027-01-01",
+  "total_questions": 360,
+  "answerable_questions": 288,
+  "unanswerable_questions": 72,
+  "llm_submissions": [],
+  "llm_status_note": "No LLM submissions yet. Free Hugging Face Inference Providers returned HTTP 402 (card verification required for credits), so zero LLM scores are listed. Submit the first verified LLM run via pull request.",
+  "reference_baselines": [
+    {
+      "name": "BM25-Citation-v1 (Non-LLM Lexical Reference)",
+      "type": "non_llm_lexical",
+      "evaluated_at": "2027-01-01",
+      "evaluated_questions": 360,
+      "composite_score": 70.95,
+      "overall_verdict_accuracy": 63.06,
+      "answerable_verdict_accuracy": 72.57,
+      "key_fact_recall": 88.23,
+      "citation_precision_micro": 93.31,
+      "citation_recall_micro": 84.04,
+      "citation_f1_micro": 88.43,
+      "unanswerable_refusal_accuracy": 25,
+      "hallucination_rate": 75,
+      "spurious_citation_rate_on_unanswerable": 75,
+      "fabricated_citation_rate": 0,
+      "notes": "Deterministic BM25 retriever over policy sections (scripts/run_lexical_baseline.py). Not an LLM; provides a reproducible lexical lower bound showing why keyword overlap causes 75% hallucination on unanswerable questions."
+    }
+  ]
+}

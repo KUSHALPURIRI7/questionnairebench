@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "total_questions": 360,
+  "total_companies": 4,
+  "total_policy_sections": 208,
+  "answerable_questions": 288,
+  "unanswerable_questions": 72,
+  "by_company": {
+    "northstar-ledger": 90,
+    "heliovault-cloud": 90,
+    "veridian-healthops": 90,
+    "kestrel-logistics": 90
+  },
+  "by_verdict": {
+    "yes": 203,
+    "partial": 30,
+    "no": 55,
+    "unanswerable": 72
+  },
+  "by_domain": {
+    "access_control": 55,
+    "encryption_data": 41,
+    "network_infra": 40,
+    "incident_bcp": 43,
+    "privacy_rights": 49,
+    "governance_risk": 46,
+    "sdlc_vuln": 51,
+    "vendor_risk": 35
+  },
+  "by_difficulty": {
+    "easy": 185,
+    "medium": 75,
+    "hard": 100
+  },
+  "multi_citation_questions": 29
+}

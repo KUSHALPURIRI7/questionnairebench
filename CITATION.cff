@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "QuestionnaireBench: Grounded Vendor Security Questionnaire Benchmark"
+message: "If you use QuestionnaireBench in your research or evaluation, please cite it as below."
+type: dataset
+authors:
+  - family-names: Puri
+    given-names: Kushal
+    alias: KUSHALPURIRI7
+repository-code: "https://github.com/KUSHALPURIRI7/questionnairebench"
+url: "https://kushalpuriri7.github.io/questionnairebench/"
+license: MIT
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - llm-evaluation
+  - benchmark
+  - security-questionnaires
+  - grounded-citations
+  - hallucination-detection
+  - compliance-ai
+  - soc2
+  - iso27001
+  - gdpr
+  - dpdp

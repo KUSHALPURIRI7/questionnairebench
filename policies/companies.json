@@ -1,0 +1,70 @@
+[
+  {
+    "company_id": "northstar-ledger",
+    "company_name": "Northstar Ledger Inc.",
+    "synthetic": true,
+    "industry": "B2B Cloud Accounting & Payroll SaaS",
+    "stage": "Growth (Series B, ~180 employees)",
+    "hosting": "AWS (us-east-1 primary, eu-central-1 EU data residency)",
+    "posture_summary": "Mature enterprise SaaS with SOC 2 Type II and ISO 27001:2022 certifications, 24-hour breach notification SLA, SAML/OIDC SSO, annual third-party penetration testing, and 7-year financial record retention.",
+    "policy_files": [
+      "policies/northstar-ledger/SEC.md",
+      "policies/northstar-ledger/AC.md",
+      "policies/northstar-ledger/PRV.md",
+      "policies/northstar-ledger/IR.md",
+      "policies/northstar-ledger/VRM.md"
+    ],
+    "total_sections": 52
+  },
+  {
+    "company_id": "heliovault-cloud",
+    "company_name": "Heliovault Cloud Ltd.",
+    "synthetic": true,
+    "industry": "Developer Infrastructure & Secrets Management SaaS",
+    "stage": "Seed / Series A (~28 employees)",
+    "hosting": "GCP (us-central1 primary) + Cloudflare edge",
+    "posture_summary": "Security-first developer startup with envelope encryption, TLS 1.3, hardware MFA, and SOC 2 Type I completed, but SOC 2 Type II in progress and NO ISO 27001 certification, NO dedicated DPO, 48-hour breach SLA, and tiered audit log retention.",
+    "policy_files": [
+      "policies/heliovault-cloud/SEC.md",
+      "policies/heliovault-cloud/AC.md",
+      "policies/heliovault-cloud/PRV.md",
+      "policies/heliovault-cloud/IR.md",
+      "policies/heliovault-cloud/VRM.md"
+    ],
+    "total_sections": 52
+  },
+  {
+    "company_id": "veridian-healthops",
+    "company_name": "Veridian HealthOps Corp.",
+    "synthetic": true,
+    "industry": "Clinical Workflow & Patient Scheduling Platform",
+    "stage": "Series C (~340 employees)",
+    "hosting": "AWS (us-west-2, eu-west-1, ap-south-1 Mumbai)",
+    "posture_summary": "Healthcare SaaS with HIPAA BAA, HITRUST CSF, SOC 2 Type II, ISO 27001, explicit India DPDP Act 2023 + GDPR consent & Data Principal controls, strict 15-minute session timeout, 6-year audit log retention, and break-glass clinical access.",
+    "policy_files": [
+      "policies/veridian-healthops/SEC.md",
+      "policies/veridian-healthops/AC.md",
+      "policies/veridian-healthops/PRV.md",
+      "policies/veridian-healthops/IR.md",
+      "policies/veridian-healthops/VRM.md"
+    ],
+    "total_sections": 52
+  },
+  {
+    "company_id": "kestrel-logistics",
+    "company_name": "Kestrel Logistics Systems",
+    "synthetic": true,
+    "industry": "Global Supply Chain & Fleet Telemetry SaaS",
+    "stage": "Mid-Market (~110 employees)",
+    "hosting": "Azure (West Europe & East US) + IoT Edge Gateways",
+    "posture_summary": "Mid-market fleet & logistics SaaS on Microsoft Azure with ISO 27001:2022 certification (no SOC 2 report yet), IoT device mutual-TLS certificates, quarterly vulnerability scans, 7-day critical patch SLA, 14-day backup retention, and 72-hour breach notice.",
+    "policy_files": [
+      "policies/kestrel-logistics/SEC.md",
+      "policies/kestrel-logistics/AC.md",
+      "policies/kestrel-logistics/PRV.md",
+      "policies/kestrel-logistics/IR.md",
+      "policies/kestrel-logistics/VRM.md"
+    ],
+    "total_sections": 52
+  }
+]

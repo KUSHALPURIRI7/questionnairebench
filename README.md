@@ -3,6 +3,7 @@
 **An open, global benchmark for evaluating how accurately AI models answer vendor security questionnaires with verifiable policy citations — and abstain when policies are silent.**
 
 [![Dataset on Hugging Face](https://img.shields.io/badge/HuggingFace-4567kp%2Fquestionnairebench-yellow)](https://huggingface.co/datasets/4567kp/questionnairebench)
+[![DOI](https://img.shields.io/badge/DOI-10.57967%2Fhf%2F13015-blue)](https://doi.org/10.57967/hf/13015)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Live-blue)](https://kushalpuriri7.github.io/questionnairebench/)
 [![Paper (PDF)](https://img.shields.io/badge/Paper-Technical%20Report%20PDF-red)](https://github.com/KUSHALPURIRI7/questionnairebench/blob/main/paper/questionnairebench.pdf)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
@@ -57,23 +58,23 @@ Composite Score = 0.30 * Verdict_Acc_Ans + 0.20 * KeyFact_Recall + 0.30 * Citati
 
 ---
 
-## Leaderboard & Reference Baseline
+## Leaderboard & Verified Baselines (All 360 Questions)
 
-### LLM Leaderboard — Open for Submissions
+All systems below were evaluated across all **360 questions** (288 answerable, 72 unanswerable) using the official deterministic scoring script (`scripts/score.py`). LLM runs use local `llama.cpp` (Q4\_K\_M, `temperature=0.0`, `seed=42`, JSON-schema grammar) with deterministic BM25 top-5 retrieval (`eval/run_llm.py`, which achieves **95.49%** full-gold-set recall on answerable items). Full predictions and score JSONs are in [`results/`](results/) and [`results/summary.csv`](results/summary.csv).
 
-No LLM models have been officially submitted yet. (During initial benchmark release, free Hugging Face Inference Providers returned HTTP 402 requiring card verification for credits, so no LLM scores are listed or fabricated.)
-
-**Be the first to submit a verified LLM run!** Open a PR with your `scripts/score.py` output JSON (see [CONTRIBUTING.md](CONTRIBUTING.md)).
-
-### Non-LLM Reference Baseline (Verified)
-
-To validate the scoring pipeline and establish a zero-cost lexical floor, we ran a deterministic BM25 policy-section retriever (`scripts/run_lexical_baseline.py`) across all 360 questions:
-
-| System | Type | Composite | Verdict Acc (Ans) | Key-Fact Recall | Citation P / R / F1 | Refusal Acc (Unans) | Hallucination Rate | Fabricated Cites |
+| System | Category | Composite | Verdict Acc (Ans) | Key-Fact Recall | Citation P / R / F1 | Refusal Acc (Unans) | Hallucination Rate | Fabricated Cites |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `BM25-Citation-v1` | Non-LLM Lexical | **70.95** | 72.57% | 88.23% | 93.31% / 84.04% / **88.43%** | 25.00% | 75.00% | 0.00% |
+| `BM25-Citation-v1` | Non-LLM Lexical Ref. | **70.95** | 72.57% | **88.23%** | 93.31% / 84.04% / **88.43%** | 25.00% | 75.00% | **0.00%** |
+| `Qwen2.5-1.5B-Instruct` (BM25-RAG, k=5) | Open-Weight LLM | **65.85** | 73.96% | 70.08% | 83.71% / 78.92% / 81.24% | **26.39%** | **73.61%** | **0.00%** |
+| `Llama-3.2-1B-Instruct` (BM25-RAG, k=5) | Open-Weight LLM | 40.58 | **81.25%** | 16.07% | 30.73% / 55.72% / 39.61% | 5.56% | 94.44% | 11.61% |
+| `Qwen2.5-0.5B-Instruct` (BM25-RAG, k=5) | Open-Weight LLM | 34.57 | 51.39% | 39.06% | 26.16% / 68.07% / 37.79% | 0.00% | 100.00% | 0.66% |
 
-*Takeaway:* Keyword overlap alone retrieves the right section on 88.4% of answerable questions, yet fails **75% of unanswerable questions** by citing tangentially related sections instead of abstaining.
+**Key Findings:**
+- **Catastrophic abstention collapse:** Even with BM25 top-5 retrieval and explicit refusal rules, small LLMs hallucinate on **73.61%–100.00%** of the 72 unanswerable questions (often mapping silent policies to `no`, or in Llama-3.2-1B's case overclaiming `yes` on 44/72 items).
+- **Universal `partial` blind spot:** Accuracy on the 30 conditional `partial` questions is **0.0%–3.3%** across all four systems.
+- **Multi-section synthesis drop:** `Qwen2.5-1.5B-Instruct` achieves 90.55% citation macro-F1 on single-section items, but drops to **42.02%** on the 29 multi-section synthesis questions.
+
+Want to submit a 7B–70B or frontier LLM run? Open a PR with your `scripts/score.py` output JSON (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ---
 
@@ -114,6 +115,8 @@ questionnairebench/
 │   ├── heliovault-cloud/
 │   ├── veridian-healthops/
 │   └── kestrel-logistics/
+├── eval/
+│   └── run_llm.py               # Reproducible OpenAI-compatible & llama.cpp RAG/full/oracle harness
 ├── scripts/
 │   ├── score.py                 # Official zero-dependency scoring script
 │   ├── run_model.py             # OpenAI-compatible / HF Inference Providers eval runner
@@ -129,7 +132,18 @@ questionnairebench/
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff).
+Official Dataset DOI: [`10.57967/hf/13015`](https://doi.org/10.57967/hf/13015) (also see [CITATION.cff](CITATION.cff)).
+
+```bibtex
+@misc{kushal_puri_2027,
+  author    = {Kushal Puri},
+  title     = {QuestionnaireBench v1.0: Grounded Vendor Security Questionnaire Benchmark},
+  year      = {2027},
+  url       = {https://huggingface.co/datasets/4567kp/questionnairebench},
+  doi       = {10.57967/hf/13015},
+  publisher = {Hugging Face}
+}
+```
 
 ## Try CiteTrust
 

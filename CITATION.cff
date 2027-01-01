@@ -2,6 +2,7 @@ cff-version: 1.2.0
 title: "QuestionnaireBench: Grounded Vendor Security Questionnaire Benchmark"
 message: "If you use QuestionnaireBench in your research or evaluation, please cite it as below."
 type: dataset
+doi: 10.57967/hf/13015
 authors:
   - family-names: Puri
     given-names: Kushal
@@ -33,4 +34,5 @@ preferred-citation:
   year: 2027
   month: 1
   version: "1.0.0"
+  doi: 10.57967/hf/13015
   url: "https://github.com/KUSHALPURIRI7/questionnairebench/blob/main/paper/questionnairebench.pdf"

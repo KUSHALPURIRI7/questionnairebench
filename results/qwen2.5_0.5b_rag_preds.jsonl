@@ -1,0 +1,360 @@
+{"question_id": "QB-0092", "verdict": "no", "answer": "YubiKey / FIDO2", "citations": ["AC-1.2", "SEC-1.2", "PRV-1.3"]}
+{"question_id": "QB-0091", "verdict": "yes", "answer": "All GCP IAM bindings and Kubernetes RBAC roles are managed strictly via Terraform pull requests following least privilege. Manual console IAM edits trigger immediate drift alerts.", "citations": ["AC-1.1", "SEC-1.11", "SEC-1.5", "PRV-1.8"]}
+{"question_id": "QB-0093", "verdict": "no", "answer": "No, SAML 2.0 SSO and SCIM directory sync are available on only the Enterprise plans.", "citations": ["AC-1.3", "PRV-1.2", "SEC-1.9", "SEC-1.2", "SEC-1.8"]}
+{"question_id": "QB-0094", "verdict": "yes", "answer": "14 characters and bcrypt", "citations": ["AC-1.4", "SEC-1.12", "AC-1.3"]}
+{"question_id": "QB-0096", "verdict": "no", "answer": "no", "citations": ["AC-1.6", "AC-1.10", "AC-1.7", "AC-1.8"]}
+{"question_id": "QB-0095", "verdict": "no", "answer": "Yes", "citations": ["AC-1.5", "PRV-1.3", "SEC-1.4", "IR-1.4", "VRM-1.4"]}
+{"question_id": "QB-0097", "verdict": "yes", "answer": "semi-annually (every 6 months)", "citations": ["AC-1.7", "AC-1.8"]}
+{"question_id": "QB-0098", "verdict": "yes", "answer": "4 hours", "citations": ["AC-1.8", "PRV-1.9", "PRV-1.4", "AC-1.7", "AC-1.10"]}
+{"question_id": "QB-0099", "verdict": "yes", "answer": "GitHub secret scanning with push protection blocks commits containing credentials.", "citations": ["AC-1.9", "SEC-1.7", "IR-1.3", "SEC-1.5", "VRM-1.9"]}
+{"question_id": "QB-0100", "verdict": "no", "answer": "No", "citations": ["AC-1.10", "IR-1.9", "AC-1.4", "SEC-1.12"]}
+{"question_id": "QB-0102", "verdict": "no", "answer": "No", "citations": ["SEC-1.8", "IR-1.3"]}
+{"question_id": "QB-0101", "verdict": "no", "answer": "No", "citations": ["AC-1.8", "VRM-1.10"]}
+{"question_id": "QB-0104", "verdict": "no", "answer": "No", "citations": ["SEC-1.4", "VRM-1.9"]}
+{"question_id": "QB-0105", "verdict": "no", "answer": "No", "citations": ["SEC-1.9", "PRV-1.2", "PRV-1.3", "PRV-1.6"]}
+{"question_id": "QB-0103", "verdict": "no", "answer": "Customer secrets are encrypted using AES-256-GCM envelope encryption with per-workspace Data Encryption Keys (DEKs) wrapped by Cloud KMS Key Encryption Keys (KEKs). KEKs rotate every 180 days; Enterprise customers may optionally enable Bring-Your-Own-Key (BYOK) via GCP Cloud KMS or AWS KMS.", "citations": ["SEC-1.3", "SEC-1.12", "SEC-1.1", "PRV-1.5"]}
+{"question_id": "QB-0106", "verdict": "no", "answer": "Heliovault Cloud does not run AI features over customer vault contents and never uses customer secrets or metadata to train machine learning models.", "citations": ["SEC-1.12", "SEC-1.5", "IR-1.2", "VRM-1.9"]}
+{"question_id": "QB-0107", "verdict": "no", "answer": "Deleted secrets are cryptographically shredded immediately upon user deletion (soft-delete recovery window is optional up to 7 days on Enterprise). Upon account closure, all workspace data is purged within 14 days from primary storage and cycles out of encrypted backups within 35 days.", "citations": ["AC-1.10", "PRV-1.3", "SEC-1.3"]}
+{"question_id": "QB-0108", "verdict": "no", "answer": "No", "citations": ["SEC-1.5", "SEC-1.12", "AC-1.4", "AC-1.9"]}
+{"question_id": "QB-0110", "verdict": "no", "answer": "No", "citations": ["SEC-1.7"]}
+{"question_id": "QB-0109", "verdict": "no", "answer": "No", "citations": ["AC-1.3", "IR-1.9", "PRV-1.8"]}
+{"question_id": "QB-0111", "verdict": "no", "answer": "No, an engineer cannot read a customer's secret if given a support ticket.", "citations": ["AC-1.10", "SEC-1.3"]}
+{"question_id": "QB-0112", "verdict": "yes", "answer": "GCP us-central1, GKE Autopilot", "citations": ["SEC-1.5", "SEC-1.11", "SEC-1.12", "SEC-1.9", "VRM-1.10"]}
+{"question_id": "QB-0114", "verdict": "no", "answer": "no", "citations": ["SEC-1.11", "PRV-1.3"]}
+{"question_id": "QB-0113", "verdict": "yes", "answer": "Cloudflare Enterprise WAF and L3/L4/L7 DDoS protection with strict API rate limiting per organization token.", "citations": ["SEC-1.6", "AC-1.5", "VRM-1.4"]}
+{"question_id": "QB-0115", "verdict": "no", "answer": "no", "citations": ["IR-1.8", "PRV-1.7"]}
+{"question_id": "QB-0116", "verdict": "yes", "answer": "GCP Asset Inventory serves as the single source of truth for cloud assets.", "citations": ["VRM-1.10", "SEC-1.1", "SEC-1.2", "IR-1.5"]}
+{"question_id": "QB-0117", "verdict": "no", "answer": "internal microservice-to-microservice traffic inside Kubernetes uses mutual TLS (mTLS) with short-lived SPIFFE certificates rotated every 24 hours.", "citations": ["SEC-1.4", "AC-1.4"]}
+{"question_id": "QB-0118", "verdict": "no", "answer": "30 days on the Free plan, 90 days on the Team plan, and 365 days on the Enterprise plan", "citations": ["SEC-1.8", "AC-1.3", "IR-1.9", "IR-1.4", "IR-1.8"]}
+{"question_id": "QB-0119", "verdict": "no", "answer": "No", "citations": ["IR-1.8", "SEC-1.9", "PRV-1.7", "PRV-1.2", "PRV-1.12"]}
+{"question_id": "QB-0120", "verdict": "yes", "answer": "30 minutes", "citations": ["SEC-1.1", "IR-1.3"]}
+{"question_id": "QB-0122", "verdict": "yes", "answer": "annual", "citations": ["IR-1.3"]}
+{"question_id": "QB-0121", "verdict": "yes", "answer": "48 hours", "citations": ["AC-1.2", "IR-1.10", "PRV-1.8", "SEC-1.1"]}
+{"question_id": "QB-0124", "verdict": "yes", "answer": "2 hours and 5 minutes", "citations": ["IR-1.5", "IR-1.8"]}
+{"question_id": "QB-0123", "verdict": "yes", "answer": "35 days plus 7-day continuous point-in-time recovery (PITR)", "citations": ["AC-1.4", "PRV-1.5", "IR-1.9"]}
+{"question_id": "QB-0125", "verdict": "yes", "answer": "Automated restore verification tests run monthly against an isolated recovery GCP project", "citations": ["IR-1.6", "SEC-1.1"]}
+{"question_id": "QB-0126", "verdict": "no", "answer": "The internal post-mortem is produced within 72 hours and the customer-facing incident summary is produced within 5 business days.", "citations": ["IR-1.7", "IR-1.1", "IR-1.3", "IR-1.10"]}
+{"question_id": "QB-0127", "verdict": "yes", "answer": "1 year", "citations": ["AC-1.9", "IR-1.7", "IR-1.10", "IR-1.3"]}
+{"question_id": "QB-0129", "verdict": "no", "answer": "No", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0128", "verdict": "no", "answer": "The CEO or CTO is authorized to issue public or regulatory statements during a confirmed security incident.", "citations": ["IR-1.10", "IR-1.9", "IR-1.7", "IR-1.1"]}
+{"question_id": "QB-0130", "verdict": "no", "answer": "No", "citations": ["AC-1.3", "SEC-1.9", "PRV-1.9"]}
+{"question_id": "QB-0132", "verdict": "yes", "answer": "30", "citations": ["AC-1.4", "PRV-1.9", "VRM-1.3", "IR-1.2"]}
+{"question_id": "QB-0131", "verdict": "no", "answer": "Heliovault Cloud collects only minimal account metadata (name, work email, IP address, billing contact) required to operate the service. Bulk consumer PII is not permitted in vaults.", "citations": ["PRV-1.3", "PRV-1.1", "SEC-1.9", "VRM-1.8"]}
+{"question_id": "QB-0133", "verdict": "no", "answer": "HIPAA-compliant", "citations": ["PRV-1.6"]}
+{"question_id": "QB-0134", "verdict": "no", "answer": "no", "citations": ["[IR-1.1]", "[VRM-1.7]"]}
+{"question_id": "QB-0136", "verdict": "no", "answer": "No", "citations": ["AC-1.9", "SEC-1.9"]}
+{"question_id": "QB-0135", "verdict": "no", "answer": "The company policy does not specify which subprocessors Heliovault Cloud uses, nor does it provide any information about the advance notice given before adding a new subprocessor.", "citations": ["AC-1.8", "VRM-1.1"]}
+{"question_id": "QB-0137", "verdict": "no", "answer": "no", "citations": ["AC-1.1", "VRM-1.4"]}
+{"question_id": "QB-0138", "verdict": "no", "answer": "The DPDP erasure rights and backup purge timelines apply only to users located in India, not to Indian enterprises. The policies do not specify this.", "citations": ["AC-1.3", "PRV-1.5", "IR-1.6", "IR-1.4"]}
+{"question_id": "QB-0139", "verdict": "no", "answer": "The CTO serves as the executive owner of Heliovault Cloud's security program, supported by the Head of Infrastructure Security. Policies are reviewed annually.", "citations": ["SEC-1.1", "VRM-1.5", "AC-1.7", "SEC-1.2"]}
+{"question_id": "QB-0140", "verdict": "no", "answer": "No", "citations": ["SEC-1.2"]}
+{"question_id": "QB-0141", "verdict": "no", "answer": "no", "citations": ["PRV-1.6", "IR-1.5", "VRM-1.9"]}
+{"question_id": "QB-0142", "verdict": "no", "answer": "no", "citations": ["[SEC-1.11]", "[AC-1.8]"]}
+{"question_id": "QB-0143", "verdict": "no", "answer": "GPL/AGPL libraries are blocked in CI.", "citations": ["[SEC-1.5]", "[VRM-1.8]"]}
+{"question_id": "QB-0144", "verdict": "no", "answer": "no", "citations": ["[IR-1.5] RTO & RPO Targets: Heliovault Cloud targets an RTO of 2 hours and an RPO of 5 minutes for the core secrets retrieval API."]}
+{"question_id": "QB-0146", "verdict": "yes", "answer": "All production code and Terraform infrastructure changes require signed commits, passing CI checks, and approval from at least one senior engineer other than the author.", "citations": ["VRM-1.1", "VRM-1.7", "AC-1.1", "VRM-1.10"]}
+{"question_id": "QB-0145", "verdict": "no", "answer": "No, a regulated healthcare organization requiring both HIPAA BAA and ISO 27001 certification cannot adopt Heliovault Cloud today.", "citations": ["PRV-1.6", "SEC-1.2", "AC-1.5", "IR-1.5", "VRM-1.9"]}
+{"question_id": "QB-0147", "verdict": "no", "answer": "GitHub Actions pipelines run Semgrep SAST, Dependabot/Trivy dependency and container scanning, and Gitleaks secret scanning on every pull request.", "citations": ["AC-1.9", "SEC-1.11", "IR-1.6", "SEC-1.12"]}
+{"question_id": "QB-0148", "verdict": "no", "answer": "Critical vulnerabilities (CVSS >= 9.0) are remediated within 48 hours, High vulnerabilities within 14 days, and Medium vulnerabilities within 45 days.", "citations": ["VRM-1.3", "VRM-1.4", "IR-1.1", "IR-1.8"]}
+{"question_id": "QB-0149", "verdict": "no", "answer": "September 2026", "citations": ["[VRM-1.4]", "[PRV-1.10]"]}
+{"question_id": "QB-0150", "verdict": "yes", "answer": "Yes", "citations": ["VRM-1.5", "SEC-1.1", "PRV-1.2", "IR-1.5"]}
+{"question_id": "QB-0151", "verdict": "no", "answer": "No", "citations": ["VRM-1.6", "SEC-1.7", "AC-1.6", "SEC-1.5", "VRM-1.10"]}
+{"question_id": "QB-0152", "verdict": "no", "answer": "No", "citations": ["AC-1.9", "IR-1.7", "SEC-1.12", "IR-1.2", "AC-1.10"]}
+{"question_id": "QB-0154", "verdict": "no", "answer": "no", "citations": ["AC-1.4", "PRV-1.10"]}
+{"question_id": "QB-0153", "verdict": "no", "answer": "Heliovault Cloud does not prevent developers from pushing hardcoded API keys into GitHub. The policy only requires hardware security keys (YubiKey / FIDO2) for accessing Google Workspace, GitHub, GCP, and Cloudflare, and password-only or SMS MFA logins are blocked.", "citations": ["AC-1.2", "SEC-1.3", "IR-1.5", "VRM-1.6"]}
+{"question_id": "QB-0155", "verdict": "no", "answer": "CI/CD Security Scanning, GitOps, and patching SLAs govern the fix for critical CVEs discovered in a container image.", "citations": ["VRM-1.2", "VRM-1.3", "VRM-1.6", "AC-1.9", "VRM-1.9"]}
+{"question_id": "QB-0156", "verdict": "no", "answer": "CTO security review", "citations": ["VRM-1.7"]}
+{"question_id": "QB-0157", "verdict": "no", "answer": "15 days", "citations": ["AC-1.8", "SEC-1.3"]}
+{"question_id": "QB-0158", "verdict": "no", "answer": "Heliovault Cloud maintains a public subprocessor list (GCP, Cloudflare, Stripe, Postmark) and notifies subscribing customers at least 15 days in advance of adding new subprocessors.", "citations": ["PRV-1.8", "SEC-1.1"]}
+{"question_id": "QB-0159", "verdict": "no", "answer": "No", "citations": ["VRM-1.8", "AC-1.10"]}
+{"question_id": "QB-0161", "verdict": "no", "answer": "no", "citations": ["[VRM-1.4]", "[IR-1.1]", "[AC-1.8]"]}
+{"question_id": "QB-0160", "verdict": "no", "answer": "No, Heliovault Cloud does not allow customers to use AWS KMS as an external key provider for BYOK despite running on GCP.", "citations": ["PRV-1.8", "IR-1.10", "SEC-1.11"]}
+{"question_id": "QB-0162", "verdict": "no", "answer": "The policy does not specify the exact amount of notice a customer is required to give to a new subprocessor, nor does it guarantee a contract termination right.", "citations": ["AC-1.8", "VRM-1.7", "SEC-1.1"]}
+{"question_id": "QB-0163", "verdict": "no", "answer": "August 2026", "citations": ["SEC-1.2", "IR-1.1", "IR-1.9", "VRM-1.7"]}
+{"question_id": "QB-0164", "verdict": "no", "answer": "Heliovault Cloud does not carry cyber liability or Errors & Omissions (E&O) insurance.", "citations": ["SEC-1.2", "IR-1.5"]}
+{"question_id": "QB-0165", "verdict": "no", "answer": "The policy does not specify the maximum dollar bounty payout offered in Heliovault Cloud's private HackerOne program.", "citations": ["[SEC-1.1]", "[IR-1.5]"]}
+{"question_id": "QB-0166", "verdict": "no", "answer": "Heliovault Cloud commissioned an independent third-party penetration test annually covering its API, cryptographic implementation, and web console.", "citations": ["SEC-1.2", "SEC-1.1"]}
+{"question_id": "QB-0167", "verdict": "no", "answer": "14 characters", "citations": ["AC-1.4", "SEC-1.12", "IR-1.2", "VRM-1.9", "PRV-1.3"]}
+{"question_id": "QB-0168", "verdict": "no", "answer": "No", "citations": ["VRM-1.9", "SEC-1.1"]}
+{"question_id": "QB-0169", "verdict": "no", "answer": "No MDM software vendor manages Heliovault Cloud's corporate MacOS and Linux laptops.", "citations": ["SEC-1.7"]}
+{"question_id": "QB-0171", "verdict": "no", "answer": "not specified", "citations": ["[IR-1.5] RTO & RPO Targets: Heliovault Cloud targets an RTO of 2 hours and an RPO of 5 minutes for the core secrets retrieval API."]}
+{"question_id": "QB-0170", "verdict": "no", "answer": "Heliovault Cloud does not have a SLA for notifying regulators under GDPR Article 33.", "citations": ["AC-1.10", "IR-1.8", "VRM-1.8", "SEC-1.2", "IR-1.5"]}
+{"question_id": "QB-0172", "verdict": "no", "answer": "99.9%", "citations": ["PRV-1.8"]}
+{"question_id": "QB-0173", "verdict": "no", "answer": "No", "citations": ["PRV-1.10", "SEC-1.11"]}
+{"question_id": "QB-0175", "verdict": "no", "answer": "No", "citations": ["AC-1.10", "IR-1.2"]}
+{"question_id": "QB-0174", "verdict": "no", "answer": "No", "citations": ["IR-1.2", "PRV-1.8", "SEC-1.1", "PRV-1.3"]}
+{"question_id": "QB-0176", "verdict": "no", "answer": "99.9%", "citations": ["SEC-1.8", "AC-1.3"]}
+{"question_id": "QB-0177", "verdict": "no", "answer": "mTLS", "citations": ["AC-1.9", "SEC-1.3"]}
+{"question_id": "QB-0178", "verdict": "no", "answer": "no", "citations": ["PRV-1.10", "VRM-1.8"]}
+{"question_id": "QB-0179", "verdict": "no", "answer": "No", "citations": ["SEC-1.9"]}
+{"question_id": "QB-0180", "verdict": "no", "answer": "strict API rate limiting per organization token", "citations": ["SEC-1.6", "PRV-1.4", "PRV-1.8", "IR-1.5"]}
+{"question_id": "QB-0271", "verdict": "yes", "answer": "Platform and Azure infrastructure access follows Role-Based Access Control (RBAC) through Microsoft Entra ID with manager approval required for elevated roles.", "citations": ["AC-1.1", "SEC-1.2", "SEC-1.3"]}
+{"question_id": "QB-0273", "verdict": "no", "answer": "No", "citations": ["AC-1.3", "SEC-1.1"]}
+{"question_id": "QB-0272", "verdict": "no", "answer": "No", "citations": ["AC-1.2", "IR-1.1", "IR-1.10", "PRV-1.5"]}
+{"question_id": "QB-0275", "verdict": "no", "answer": "8 hours", "citations": ["AC-1.5", "PRV-1.10", "VRM-1.4", "SEC-1.9"]}
+{"question_id": "QB-0274", "verdict": "yes", "answer": "Local customer passwords must be at least 10 characters long, include mixed character classes, and are stored using PBKDF2-SHA256. Five consecutive failed login attempts trigger a 15-minute lockout.", "citations": ["AC-1.4", "SEC-1.3", "AC-1.2", "AC-1.8", "AC-1.5"]}
+{"question_id": "QB-0276", "verdict": "yes", "answer": "Privileged production and database access is reviewed semi-annually (every 6 months) by system owners.", "citations": ["AC-1.6", "AC-1.7", "SEC-1.5", "AC-1.1"]}
+{"question_id": "QB-0277", "verdict": "yes", "answer": "semi-annually (every 6 months)", "citations": ["AC-1.7", "VRM-1.1", "VRM-1.7"]}
+{"question_id": "QB-0278", "verdict": "no", "answer": "24 hours of voluntary departure and 1 hour of involuntary termination", "citations": ["AC-1.8", "AC-1.3"]}
+{"question_id": "QB-0279", "verdict": "yes", "answer": "Azure Key Vault", "citations": ["AC-1.9", "IR-1.9", "VRM-1.8", "VRM-1.1", "SEC-1.4"]}
+{"question_id": "QB-0280", "verdict": "yes", "answer": "read-only access", "citations": ["AC-1.10"]}
+{"question_id": "QB-0281", "verdict": "no", "answer": "No", "citations": ["AC-1.3", "PRV-1.6", "SEC-1.1"]}
+{"question_id": "QB-0282", "verdict": "no", "answer": "Kestrel's fleet IoT gateways authenticate to Azure IoT Hub using unique per-device X.509 certificates over mutual TLS (mTLS).", "citations": ["IR-1.9", "SEC-1.4", "VRM-1.10", "SEC-1.11", "VRM-1.9"]}
+{"question_id": "QB-0283", "verdict": "no", "answer": "Customer fleet telemetry, shipment manifests, and database backups are encrypted at rest using AES-256 via Azure Key Vault platform-managed keys. Customer-managed keys (BYOK) are not currently supported.", "citations": ["AC-1.3", "SEC-1.3"]}
+{"question_id": "QB-0284", "verdict": "yes", "answer": "TLS 1.2 or TLS 1.3", "citations": ["SEC-1.4", "IR-1.9"]}
+{"question_id": "QB-0285", "verdict": "no", "answer": "No", "citations": ["SEC-1.5", "IR-1.2", "PRV-1.1"]}
+{"question_id": "QB-0286", "verdict": "partial", "answer": "shipment manifests", "citations": ["[PRV-1.3] Driver Location Privacy & Purpose Limitation"]}
+{"question_id": "QB-0287", "verdict": "no", "answer": "No", "citations": ["SEC-1.11", "VRM-1.8", "AC-1.5", "IR-1.2"]}
+{"question_id": "QB-0288", "verdict": "no", "answer": "12 months", "citations": ["[PRV-1.5]", "[AC-1.10]", "[PRV-1.3]"]}
+{"question_id": "QB-0290", "verdict": "no", "answer": "No", "citations": ["AC-1.9", "SEC-1.3"]}
+{"question_id": "QB-0289", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.7", "VRM-1.9", "VRM-1.6"]}
+{"question_id": "QB-0292", "verdict": "no", "answer": "Kestrel Logistics Systems does not host production SaaS in any cloud provider or regions.", "citations": ["VRM-1.10", "PRV-1.6"]}
+{"question_id": "QB-0291", "verdict": "no", "answer": "European customers are provisioned in Azure West Europe and Americas customers in Azure East US; cross-region aggregation occurs only when explicitly enabled by multi-region fleet operators.", "citations": ["SEC-1.9", "PRV-1.8", "IR-1.10", "PRV-1.1"]}
+{"question_id": "QB-0294", "verdict": "yes", "answer": "Microsoft Sentinel", "citations": ["SEC-1.8"]}
+{"question_id": "QB-0293", "verdict": "yes", "answer": "Azure Front Door WAF and Azure DDoS Protection Standard safeguard public APIs. IoT ingestion pipelines are isolated in dedicated Virtual Networks (VNets) with private endpoints to storage and databases.", "citations": ["SEC-1.6", "VRM-1.4", "VRM-1.2", "IR-1.9", "VRM-1.10"]}
+{"question_id": "QB-0295", "verdict": "no", "answer": "quarterly", "citations": ["VRM-1.9", "VRM-1.10", "IR-1.10", "IR-1.9"]}
+{"question_id": "QB-0296", "verdict": "yes", "answer": "99.5% monthly uptime on Standard plans and 99.9% monthly uptime on Enterprise plans", "citations": ["AC-1.2", "AC-1.3"]}
+{"question_id": "QB-0297", "verdict": "no", "answer": "No", "citations": ["VRM-1.8", "SEC-1.4", "VRM-1.1", "VRM-1.10", "VRM-1.4"]}
+{"question_id": "QB-0298", "verdict": "no", "answer": "No", "citations": ["SEC-1.11"]}
+{"question_id": "QB-0299", "verdict": "no", "answer": "no", "citations": ["[SEC-1.8] Security Logging & Retention: Platform access, Azure activity logs, and security alerts are aggregated in Microsoft Sentinel and retained for 180 days."]}
+{"question_id": "QB-0300", "verdict": "no", "answer": "1 hour", "citations": ["IR-1.1", "IR-1.7", "VRM-1.7", "IR-1.10"]}
+{"question_id": "QB-0301", "verdict": "no", "answer": "IR-1.2", "citations": ["IR-1.2"]}
+{"question_id": "QB-0302", "verdict": "yes", "answer": "annually", "citations": ["IR-1.3", "IR-1.1", "IR-1.8", "PRV-1.9", "SEC-1.10"]}
+{"question_id": "QB-0303", "verdict": "yes", "answer": "Daily with AES-256 encryption and geo-redundant storage (GRS), retained for 14 days", "citations": ["IR-1.4", "PRV-1.5", "SEC-1.3", "AC-1.6", "VRM-1.3"]}
+{"question_id": "QB-0304", "verdict": "yes", "answer": "8 hours and 1 hour", "citations": ["IR-1.5", "PRV-1.2", "PRV-1.3", "SEC-1.2"]}
+{"question_id": "QB-0305", "verdict": "yes", "answer": "quarterly", "citations": ["IR-1.6"]}
+{"question_id": "QB-0306", "verdict": "no", "answer": "no", "citations": ["[IR-1.8] Post-Incident Reviews: Post-incident reports summarizing root cause and remediation steps are provided to affected Enterprise customers within 10 business days."]}
+{"question_id": "QB-0307", "verdict": "yes", "answer": "15 minutes", "citations": ["IR-1.9", "VRM-1.10", "VRM-1.9", "PRV-1.3"]}
+{"question_id": "QB-0308", "verdict": "no", "answer": "No", "citations": ["[IR-1.10]", "[SEC-1.1]", "[AC-1.7]", "[IR-1.1]"]}
+{"question_id": "QB-0309", "verdict": "yes", "answer": "Yes", "citations": []}
+{"question_id": "QB-0310", "verdict": "yes", "answer": "Yes", "citations": ["PRV-1.8"]}
+{"question_id": "QB-0311", "verdict": "no", "answer": "No", "citations": ["PRV-1.3", "PRV-1.2", "PRV-1.9", "SEC-1.12"]}
+{"question_id": "QB-0312", "verdict": "yes", "answer": "30 calendar days", "citations": ["AC-1.4", "IR-1.2", "PRV-1.1", "SEC-1.9"]}
+{"question_id": "QB-0313", "verdict": "no", "answer": "No", "citations": ["PRV-1.6", "SEC-1.2", "PRV-1.2", "IR-1.2"]}
+{"question_id": "QB-0314", "verdict": "no", "answer": "30 days advance notice", "citations": ["AC-1.7", "VRM-1.8", "SEC-1.2"]}
+{"question_id": "QB-0316", "verdict": "no", "answer": "prior to introducing new driver-monitoring features such as in-cab telemetry or automated driver safety scoring", "citations": ["[PRV-1.9]", "[PRV-1.8]"]}
+{"question_id": "QB-0315", "verdict": "no", "answer": "Kestrel relies on EU Standard Contractual Clauses (2021) and Transfer Impact Assessments to ensure cross-border transfers of personal data outside the EEA.", "citations": ["PRV-1.8", "IR-1.2", "SEC-1.12"]}
+{"question_id": "QB-0317", "verdict": "yes", "answer": "Yes", "citations": ["AC-1.10"]}
+{"question_id": "QB-0318", "verdict": "no", "answer": "No", "citations": ["PRV-1.5", "VRM-1.7", "PRV-1.3"]}
+{"question_id": "QB-0319", "verdict": "no", "answer": "Head of Information Security", "citations": ["SEC-1.1"]}
+{"question_id": "QB-0320", "verdict": "no", "answer": "No", "citations": ["SEC-1.2", "PRV-1.6"]}
+{"question_id": "QB-0321", "verdict": "no", "answer": "Kestrel does not currently maintain a SOC 2 Type II report.", "citations": ["SEC-1.2"]}
+{"question_id": "QB-0322", "verdict": "no", "answer": "No, criminal background checks are only conducted for infrastructure administrators where permitted by local law.", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0323", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.10"]}
+{"question_id": "QB-0324", "verdict": "no", "answer": "No", "citations": ["SEC-1.2"]}
+{"question_id": "QB-0326", "verdict": "yes", "answer": "Yes", "citations": ["VRM-1.1", "VRM-1.8"]}
+{"question_id": "QB-0325", "verdict": "no", "answer": "Kestrel Logistics Systems is not currently certified for SOC 2 Type II or PCI-DSS compliance. The company has an ISO/IEC 27001:2022 certification but does not maintain these certifications.", "citations": ["SEC-1.2", "PRV-1.6", "PRV-1.1", "SEC-1.1"]}
+{"question_id": "QB-0327", "verdict": "no", "answer": "external infrastructure vulnerability scans are executed quarterly.", "citations": ["VRM-1.5"]}
+{"question_id": "QB-0329", "verdict": "no", "answer": "No", "citations": ["VRM-1.4", "VRM-1.10", "IR-1.9", "SEC-1.4"]}
+{"question_id": "QB-0328", "verdict": "no", "answer": "The provided policy sections do not specify remediation SLAs for Critical, High, and Medium vulnerabilities.", "citations": ["VRM-1.3", "VRM-1.5", "IR-1.8", "IR-1.10", "IR-1.1"]}
+{"question_id": "QB-0330", "verdict": "no", "answer": "Kestrel does not run a paid bug bounty program.", "citations": ["VRM-1.5"]}
+{"question_id": "QB-0331", "verdict": "no", "answer": "Head of Engineering approval is required for regular production releases and emergency fixes.", "citations": ["SEC-1.1", "VRM-1.6", "IR-1.4"]}
+{"question_id": "QB-0332", "verdict": "no", "answer": "No", "citations": ["VRM-1.10", "VRM-1.4", "VRM-1.9", "IR-1.9"]}
+{"question_id": "QB-0333", "verdict": "no", "answer": "No", "citations": ["AC-1.8", "IR-1.1"]}
+{"question_id": "QB-0334", "verdict": "yes", "answer": "Kestrel generates internal SBOMs for IoT gateway firmware releases; cloud SaaS SBOMs are not currently generated.", "citations": ["VRM-1.10", "IR-1.9"]}
+{"question_id": "QB-0335", "verdict": "no", "answer": "Kestrel's SBOM, review, signing, and patching controls apply based on the provided policies. The policies do not specify how critical flaws are addressed in IoT gateway firmware.", "citations": ["VRM-1.10", "VRM-1.8", "VRM-1.1", "VRM-1.4", "VRM-1.3"]}
+{"question_id": "QB-0336", "verdict": "yes", "answer": "Kestrel conducts a risk assessment of critical suppliers and subprocessors at onboarding and every 12 months thereafter.", "citations": ["VRM-1.7", "PRV-1.7", "IR-1.5", "IR-1.10"]}
+{"question_id": "QB-0337", "verdict": "no", "answer": "30 days advance notice", "citations": ["AC-1.7", "VRM-1.7"]}
+{"question_id": "QB-0338", "verdict": "no", "answer": "No", "citations": ["IR-1.10", "IR-1.1", "VRM-1.3", "VRM-1.7"]}
+{"question_id": "QB-0339", "verdict": "no", "answer": "No major cloud and identity platforms are explicitly named in Kestrel's infrastructure policies.", "citations": ["AC-1.6", "VRM-1.10"]}
+{"question_id": "QB-0341", "verdict": "no", "answer": "No", "citations": ["VRM-1.7", "SEC-1.2", "IR-1.10"]}
+{"question_id": "QB-0340", "verdict": "no", "answer": "external appointment", "citations": ["PRV-1.1", "PRV-1.2", "VRM-1.10", "VRM-1.5"]}
+{"question_id": "QB-0342", "verdict": "no", "answer": "No", "citations": ["PRV-1.7", "PRV-1.8", "SEC-1.1", "IR-1.2"]}
+{"question_id": "QB-0343", "verdict": "no", "answer": "Kestrel Logistics Systems is certified to ISO/IEC 27001:2022 for its cloud fleet-management platform. However, it does not currently maintain a SOC 2 Type II report or PCI-DSS certification.", "citations": ["SEC-1.2", "VRM-1.7", "PRV-1.6"]}
+{"question_id": "QB-0344", "verdict": "no", "answer": "The policy does not specify Kestrel Logistics Systems' cyber insurance coverage limit and insurer name.", "citations": ["[PRV-1.6]", "[SEC-1.1]"]}
+{"question_id": "QB-0345", "verdict": "no", "answer": "No specific penetration testing firm is mentioned for the annual web, API, and IoT firmware penetration test conducted by Kestrel.", "citations": ["VRM-1.4", "SEC-1.4", "VRM-1.10", "AC-1.5", "VRM-1.8"]}
+{"question_id": "QB-0346", "verdict": "no", "answer": "Critical vulnerabilities are remediated within 7 days, High vulnerabilities within 30 days, and Medium vulnerabilities within 90 days.", "citations": ["IR-1.7", "VRM-1.5", "SEC-1.2"]}
+{"question_id": "QB-0347", "verdict": "no", "answer": "No", "citations": ["AC-1.3", "AC-1.8"]}
+{"question_id": "QB-0348", "verdict": "no", "answer": "30 days prior to expiration", "citations": ["SEC-1.3", "AC-1.9", "IR-1.4"]}
+{"question_id": "QB-0349", "verdict": "no", "answer": "No", "citations": ["SEC-1.6", "IR-1.9", "AC-1.7"]}
+{"question_id": "QB-0350", "verdict": "no", "answer": "1 hour", "citations": ["IR-1.1", "IR-1.8", "IR-1.3", "SEC-1.1", "AC-1.4"]}
+{"question_id": "QB-0351", "verdict": "no", "answer": "dpo@kestrellogistics.example", "citations": ["PRV-1.1", "PRV-1.2", "VRM-1.5", "PRV-1.8"]}
+{"question_id": "QB-0352", "verdict": "no", "answer": "No", "citations": ["IR-1.7", "VRM-1.10"]}
+{"question_id": "QB-0353", "verdict": "no", "answer": "Microsoft Azure", "citations": ["SEC-1.11", "IR-1.9", "SEC-1.4", "VRM-1.8", "PRV-1.3"]}
+{"question_id": "QB-0354", "verdict": "no", "answer": "No, Kestrel's daily Azure SQL backups are not immutable against ransomware deletion.", "citations": ["IR-1.4", "SEC-1.3", "AC-1.2", "PRV-1.5"]}
+{"question_id": "QB-0355", "verdict": "no", "answer": "99.5%", "citations": ["VRM-1.5", "PRV-1.1", "IR-1.7"]}
+{"question_id": "QB-0356", "verdict": "no", "answer": "no", "citations": ["PRV-1.1", "SEC-1.9"]}
+{"question_id": "QB-0357", "verdict": "no", "answer": "No", "citations": ["PRV-1.6"]}
+{"question_id": "QB-0358", "verdict": "no", "answer": "No", "citations": ["AC-1.4", "IR-1.1", "IR-1.4", "SEC-1.6"]}
+{"question_id": "QB-0359", "verdict": "no", "answer": "No information is provided in the given policy excerpts about Kestrel's current subprocessors beyond Microsoft Azure and Okta.", "citations": ["AC-1.3", "SEC-1.8", "VRM-1.7"]}
+{"question_id": "QB-0360", "verdict": "no", "answer": "No specific SAST and SCA tools are integrated into Kestrel's Azure DevOps pipelines.", "citations": ["VRM-1.2", "SEC-1.6"]}
+{"question_id": "QB-0001", "verdict": "yes", "answer": "Yes", "citations": ["AC-1.1"]}
+{"question_id": "QB-0002", "verdict": "no", "answer": "SMS-based OTP is prohibited for workforce accounts.", "citations": ["AC-1.2", "VRM-1.1"]}
+{"question_id": "QB-0003", "verdict": "no", "answer": "no", "citations": ["AC-1.3", "VRM-1.8", "IR-1.10", "PRV-1.7", "SEC-1.9"]}
+{"question_id": "QB-0005", "verdict": "no", "answer": "60 minutes", "citations": ["AC-1.5", "AC-1.4"]}
+{"question_id": "QB-0004", "verdict": "no", "answer": "12 characters long, Argon2id with per-user cryptographic salts, 15 minutes after 5 consecutive failed attempts", "citations": ["AC-1.4", "AC-1.3", "VRM-1.8", "PRV-1.2"]}
+{"question_id": "QB-0006", "verdict": "no", "answer": "privileged access to production databases is prohibited", "citations": ["AC-1.6", "SEC-1.4"]}
+{"question_id": "QB-0008", "verdict": "no", "answer": "2 hours", "citations": ["AC-1.8", "PRV-1.4"]}
+{"question_id": "QB-0007", "verdict": "no", "answer": "Quarterly access reviews are performed for all production infrastructure, cloud IAM roles, and customer-data tools. Unverified or unused privileges are revoked within 5 business days of review completion.", "citations": ["AC-1.7", "AC-1.6", "IR-1.2", "SEC-1.5", "AC-1.10"]}
+{"question_id": "QB-0010", "verdict": "no", "answer": "No", "citations": ["AC-1.10", "PRV-1.5", "SEC-1.12", "IR-1.2"]}
+{"question_id": "QB-0009", "verdict": "no", "answer": "Production API keys and database credentials are stored exclusively in AWS Secrets Manager. Hardcoding secrets in source code is prohibited and enforced via automated pre-commit and CI secret scanning.", "citations": ["AC-1.9", "SEC-1.6", "SEC-1.3", "VRM-1.1"]}
+{"question_id": "QB-0012", "verdict": "no", "answer": "No", "citations": ["AC-1.2", "VRM-1.5", "AC-1.5", "SEC-1.8"]}
+{"question_id": "QB-0011", "verdict": "no", "answer": "Northstar Ledger supports SAML 2.0 and OpenID Connect (OIDC) Single Sign-On for all Business and Enterprise plans, along with SCIM 2.0 automated user provisioning and deprovisioning. Starter-tier customers authenticate via email/password with optional TOTP MFA.", "citations": ["AC-1.3", "AC-1.2", "IR-1.9"]}
+{"question_id": "QB-0013", "verdict": "yes", "answer": "AES-256 via AWS Key Management Service (KMS) with customer-isolated key hierarchies", "citations": ["AC-1.1", "SEC-1.3"]}
+{"question_id": "QB-0014", "verdict": "no", "answer": "No", "citations": ["SEC-1.4", "VRM-1.10", "SEC-1.6"]}
+{"question_id": "QB-0016", "verdict": "no", "answer": "no", "citations": ["PRV-1.3", "PRV-1.5", "IR-1.7"]}
+{"question_id": "QB-0015", "verdict": "no", "answer": "No, enterprise customers cannot choose European data residency. Multi-tenant data isolation is enforced at the database layer using strict tenant_id row-level security policies and per-tenant encryption contexts.", "citations": ["AC-1.9", "PRV-1.10", "AC-1.10", "PRV-1.6", "SEC-1.3"]}
+{"question_id": "QB-0017", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.7"]}
+{"question_id": "QB-0018", "verdict": "no", "answer": "No", "citations": ["IR-1.6", "VRM-1.10"]}
+{"question_id": "QB-0019", "verdict": "no", "answer": "no", "citations": ["IR-1.2", "VRM-1.2"]}
+{"question_id": "QB-0021", "verdict": "no", "answer": "No", "citations": ["[SEC-1.9]", "[PRV-1.2]"]}
+{"question_id": "QB-0020", "verdict": "no", "answer": "30 days and 90 days", "citations": ["AC-1.4", "AC-1.8", "SEC-1.3"]}
+{"question_id": "QB-0023", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.6", "IR-1.10", "VRM-1.4", "VRM-1.5"]}
+{"question_id": "QB-0022", "verdict": "no", "answer": "Northstar Ledger does not operate on-premises or company-owned data centers; all production infrastructure is hosted in AWS facilities whose physical access controls, biometric entry, and CCTV monitoring are verified through AWS SOC 2 and ISO 27001 reports.", "citations": ["VRM-1.10", "VRM-1.3"]}
+{"question_id": "QB-0024", "verdict": "yes", "answer": "365 days", "citations": ["AC-1.8", "PRV-1.5", "IR-1.5", "AC-1.4"]}
+{"question_id": "QB-0025", "verdict": "no", "answer": "No", "citations": ["AC-1.1", "VRM-1.5"]}
+{"question_id": "QB-0027", "verdict": "no", "answer": "daily", "citations": ["VRM-1.10", "AC-1.7", "SEC-1.6"]}
+{"question_id": "QB-0026", "verdict": "no", "answer": "Core application tiers run active-active across at least 3 AWS Availability Zones targeting 99.95% monthly uptime, with real-time service health published on a public status page.", "citations": ["IR-1.10", "SEC-1.5", "VRM-1.8", "VRM-1.3"]}
+{"question_id": "QB-0028", "verdict": "no", "answer": "14 days", "citations": ["SEC-1.7", "VRM-1.8", "AC-1.4"]}
+{"question_id": "QB-0029", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.5", "SEC-1.8", "SEC-1.6", "SEC-1.9"]}
+{"question_id": "QB-0030", "verdict": "no", "answer": "48-hour", "citations": ["VRM-1.5"]}
+{"question_id": "QB-0031", "verdict": "no", "answer": "24", "citations": ["AC-1.2", "IR-1.3", "PRV-1.4", "PRV-1.6"]}
+{"question_id": "QB-0032", "verdict": "yes", "answer": "Northstar Ledger coordinates with customers (and reports directly where acting as a Controller/Data Fiduciary) within 72 hours of becoming aware of a notifiable breach.", "citations": ["AC-1.3", "PRV-1.1", "PRV-1.4", "PRV-1.7", "PRV-1.8"]}
+{"question_id": "QB-0033", "verdict": "yes", "answer": "semi-annually (twice per year)", "citations": ["IR-1.4", "IR-1.1", "VRM-1.4", "IR-1.9"]}
+{"question_id": "QB-0035", "verdict": "yes", "answer": "4 hours and 15 minutes", "citations": ["IR-1.7", "IR-1.6", "IR-1.8", "IR-1.10"]}
+{"question_id": "QB-0034", "verdict": "yes", "answer": "Forensic evidence is snapshotted and logs are exported to a write-once forensic bucket with SHA-256 chain-of-custody hashes before remediation.", "citations": ["IR-1.5", "IR-1.1", "VRM-1.4", "SEC-1.10"]}
+{"question_id": "QB-0036", "verdict": "no", "answer": "weekly", "citations": ["IR-1.8", "SEC-1.10"]}
+{"question_id": "QB-0037", "verdict": "yes", "answer": "5", "citations": ["AC-1.9", "IR-1.9", "VRM-1.3"]}
+{"question_id": "QB-0039", "verdict": "yes", "answer": "Yes", "citations": []}
+{"question_id": "QB-0038", "verdict": "yes", "answer": "Backup and failover commitments support recovery by ensuring that production environments are isolated and logically separated, with no shared IAM roles or production data replication into non-production environments. This helps in maintaining data residency and multi-tenant isolation, which are critical for disaster recovery planning and execution.", "citations": ["SEC-1.5", "IR-1.6", "AC-1.10"]}
+{"question_id": "QB-0041", "verdict": "no", "answer": "no", "citations": ["[SEC-1.12]", "[IR-1.2]", "[PRV-1.9]"]}
+{"question_id": "QB-0040", "verdict": "yes", "answer": "Northstar Ledger acts as a Data Processor (and Data Fiduciary/Processor as applicable under local law) for customer-uploaded business and payroll records, governed by a standard Data Processing Agreement (DPA) incorporating EU Standard Contractual Clauses (2021/914) and the UK Addendum.", "citations": ["PRV-1.2", "PRV-1.6", "VRM-1.8", "SEC-1.9"]}
+{"question_id": "QB-0042", "verdict": "no", "answer": "15 days", "citations": ["AC-1.10", "SEC-1.8"]}
+{"question_id": "QB-0043", "verdict": "no", "answer": "7 years", "citations": ["AC-1.1", "SEC-1.3"]}
+{"question_id": "QB-0045", "verdict": "no", "answer": "Northstar Ledger presents clear, itemized notices in plain English prior to collection, and consent can be withdrawn with equal ease via account preferences.", "citations": ["[PRV-1.7]", "[IR-1.3]"]}
+{"question_id": "QB-0044", "verdict": "no", "answer": "Northstar Ledger acts as a Data Processor (and Data Fiduciary/Processor as applicable under local law) for customer-uploaded business and payroll records, governed by a standard Data Processing Agreement (DPA) incorporating EU Standard Contractual Clauses (SCCs) and the UK Addendum.", "citations": ["PRV-1.3", "VRM-1.8", "PRV-1.1"]}
+{"question_id": "QB-0046", "verdict": "no", "answer": "No", "citations": ["[PRV-1.8]", "[PRV-1.2]", "[AC-1.3]", "[SEC-1.1]"]}
+{"question_id": "QB-0047", "verdict": "no", "answer": "prior to launching any new feature involving automated decision-making, new categories of sensitive personal data, or cross-border processing flows", "citations": ["AC-1.9", "PRV-1.9"]}
+{"question_id": "QB-0048", "verdict": "no", "answer": "30 days advance email notice", "citations": ["AC-1.10", "SEC-1.9"]}
+{"question_id": "QB-0050", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.2", "SEC-1.11"]}
+{"question_id": "QB-0049", "verdict": "no", "answer": "Northstar Ledger Inc. maintains a formal Information Security Management System (ISMS) overseen by the Chief Information Security Officer (CISO).", "citations": ["AC-1.1", "SEC-1.1"]}
+{"question_id": "QB-0051", "verdict": "no", "answer": "no", "citations": ["SEC-1.2", "VRM-1.7", "PRV-1.8", "PRV-1.1"]}
+{"question_id": "QB-0052", "verdict": "no", "answer": "No", "citations": ["SEC-1.10"]}
+{"question_id": "QB-0053", "verdict": "no", "answer": "no", "citations": ["IR-1.8", "IR-1.7"]}
+{"question_id": "QB-0054", "verdict": "no", "answer": "No", "citations": ["[PRV-1.8]", "[SEC-1.2]", "[PRV-1.5]", "[PRV-1.3]"]}
+{"question_id": "QB-0056", "verdict": "no", "answer": "No", "citations": ["VRM-1.1", "AC-1.6", "AC-1.9", "IR-1.2"]}
+{"question_id": "QB-0055", "verdict": "no", "answer": "Northstar Ledger has appointed a dedicated Data Protection Officer (DPO) responsible for overseeing GDPR, UK GDPR, CCPA/CPRA, and India DPDP Act 2023 compliance, reachable at privacy@northstarledger.example. This ensures that the company's data protection policies are fully implemented and enforced before launching any new feature involving automated decision-making, new categories of sensitive personal data, or cross-border processing flows.", "citations": ["PRV-1.9", "VRM-1.8", "IR-1.5", "PRV-1.10"]}
+{"question_id": "QB-0057", "verdict": "yes", "answer": "Static Application Security Testing (SAST), Software Composition Analysis (SCA), container image scanning, and secret detection", "citations": ["VRM-1.2", "VRM-1.6", "IR-1.8", "SEC-1.10"]}
+{"question_id": "QB-0058", "verdict": "no", "answer": "Weekly", "citations": ["VRM-1.3", "VRM-1.8"]}
+{"question_id": "QB-0059", "verdict": "no", "answer": "external third-party penetration testing is conducted annually after major architectural releases, but customers cannot review the results.", "citations": ["VRM-1.4", "IR-1.8", "SEC-1.2"]}
+{"question_id": "QB-0060", "verdict": "no", "answer": "Northstar Ledger does not currently operate a public paid bug bounty program.", "citations": ["VRM-1.5", "SEC-1.11", "PRV-1.10", "PRV-1.8", "IR-1.10"]}
+{"question_id": "QB-0061", "verdict": "no", "answer": "Automated CI/CD pipelines with canary rollouts, documented change tickets, and automated rollback triggers if error rates exceed defined thresholds.", "citations": ["VRM-1.6", "SEC-1.5", "AC-1.7", "IR-1.7"]}
+{"question_id": "QB-0062", "verdict": "yes", "answer": "Yes", "citations": ["VRM-1.9", "VRM-1.4", "VRM-1.2", "SEC-1.5", "AC-1.7"]}
+{"question_id": "QB-0063", "verdict": "no", "answer": "Medium (4.0-6.9) within 30 days and Low within 90 days", "citations": ["VRM-1.2", "IR-1.5"]}
+{"question_id": "QB-0064", "verdict": "yes", "answer": "Every build pipeline runs Static Application Security Testing (SAST), Software Composition Analysis (SCA) for third-party dependencies, container image scanning, and secret detection. Builds with critical vulnerabilities are automatically blocked from deployment.", "citations": ["AC-1.9", "VRM-1.2", "VRM-1.6", "AC-1.6", "SEC-1.5"]}
+{"question_id": "QB-0065", "verdict": "no", "answer": "The provided policies do not specify how a critical zero-day affecting an open-source library would be handled in the SBOM, CI/CD, and patching policies.", "citations": ["VRM-1.9", "VRM-1.2", "VRM-1.6", "AC-1.9", "VRM-1.3"]}
+{"question_id": "QB-0066", "verdict": "no", "answer": "No", "citations": ["VRM-1.7", "SEC-1.12", "PRV-1.10", "PRV-1.9"]}
+{"question_id": "QB-0067", "verdict": "no", "answer": "48-hour", "citations": ["AC-1.8", "IR-1.1", "IR-1.3"]}
+{"question_id": "QB-0068", "verdict": "no", "answer": "public Trust Portal", "citations": ["AC-1.10"]}
+{"question_id": "QB-0070", "verdict": "no", "answer": "No", "citations": ["IR-1.2", "VRM-1.8", "VRM-1.7", "VRM-1.5"]}
+{"question_id": "QB-0069", "verdict": "no", "answer": "Northstar Ledger verifies its physical access controls, biometric entry, and CCTV monitoring through AWS SOC 2 and ISO 27001 reports.", "citations": ["AC-1.1", "SEC-1.11", "VRM-1.5"]}
+{"question_id": "QB-0071", "verdict": "no", "answer": "No", "citations": ["SEC-1.10"]}
+{"question_id": "QB-0072", "verdict": "no", "answer": "no", "citations": ["SEC-1.10"]}
+{"question_id": "QB-0074", "verdict": "no", "answer": "CREST-accredited security firm", "citations": ["[AC-1.8]", "[VRM-1.4]"]}
+{"question_id": "QB-0073", "verdict": "no", "answer": "The provided policy excerpts do not contain information about Northstar Ledger's cyber liability insurance. The policy is focused on security policies and not on insurance coverage.", "citations": ["VRM-1.5", "PRV-1.8", "SEC-1.12", "IR-1.7"]}
+{"question_id": "QB-0075", "verdict": "no", "answer": "None", "citations": ["VRM-1.4", "PRV-1.10"]}
+{"question_id": "QB-0076", "verdict": "no", "answer": "none", "citations": ["VRM-1.9", "SEC-1.12", "SEC-1.8", "PRV-1.3"]}
+{"question_id": "QB-0077", "verdict": "no", "answer": "privacy@northstarledger.example", "citations": ["PRV-1.1", "PRV-1.9", "SEC-1.1", "PRV-1.8"]}
+{"question_id": "QB-0079", "verdict": "no", "answer": "No", "citations": ["PRV-1.8", "PRV-1.2", "PRV-1.1"]}
+{"question_id": "QB-0078", "verdict": "no", "answer": "The policy does not specify the names of all current subprocessors on Northstar Ledger's Trust Portal.", "citations": ["PRV-1.10", "SEC-1.2", "VRM-1.8", "VRM-1.5"]}
+{"question_id": "QB-0080", "verdict": "no", "answer": "no", "citations": ["AC-1.10", "SEC-1.12"]}
+{"question_id": "QB-0081", "verdict": "no", "answer": "No", "citations": ["AC-1.10", "SEC-1.11"]}
+{"question_id": "QB-0082", "verdict": "no", "answer": "eu-central-1", "citations": ["SEC-1.9", "IR-1.8"]}
+{"question_id": "QB-0083", "verdict": "no", "answer": "0%", "citations": ["AC-1.2", "IR-1.8", "VRM-1.5", "PRV-1.8", "SEC-1.12"]}
+{"question_id": "QB-0084", "verdict": "no", "answer": "99.95%", "citations": ["AC-1.5", "IR-1.10"]}
+{"question_id": "QB-0086", "verdict": "no", "answer": "no", "citations": ["IR-1.3", "PRV-1.2", "PRV-1.6", "SEC-1.9", "VRM-1.5"]}
+{"question_id": "QB-0085", "verdict": "no", "answer": "No programming languages and web frameworks are explicitly mentioned in the provided policy excerpts.", "citations": ["VRM-1.2", "AC-1.4", "VRM-1.5", "AC-1.5", "PRV-1.8"]}
+{"question_id": "QB-0087", "verdict": "no", "answer": "12 hours", "citations": ["AC-1.5", "AC-1.9", "PRV-1.10"]}
+{"question_id": "QB-0088", "verdict": "no", "answer": "No", "citations": ["SEC-1.12", "PRV-1.8"]}
+{"question_id": "QB-0089", "verdict": "no", "answer": "No", "citations": ["IR-1.9", "VRM-1.4"]}
+{"question_id": "QB-0090", "verdict": "no", "answer": "no", "citations": ["AC-1.3", "VRM-1.5"]}
+{"question_id": "QB-0182", "verdict": "no", "answer": "no", "citations": ["AC-1.2", "IR-1.7", "SEC-1.9"]}
+{"question_id": "QB-0181", "verdict": "yes", "answer": "Access to patient records enforces granular Role-Based Access Control (RBAC) aligned with the HIPAA Minimum Necessary Standard, separating clinical staff, billing administrators, and platform engineers.", "citations": ["AC-1.1", "PRV-1.2", "SEC-1.10"]}
+{"question_id": "QB-0183", "verdict": "yes", "answer": "SAML 2.0, OIDC, and SMART on FHIR authentication, plus SCIM 2.0 automated provisioning across all customer tiers.", "citations": ["AC-1.3", "AC-1.9", "SEC-1.10", "PRV-1.10"]}
+{"question_id": "QB-0184", "verdict": "yes", "answer": "12 characters with complexity checks, hashed with Argon2id, and locked for 30 minutes after 5 failed login attempts", "citations": ["AC-1.4", "AC-1.2", "AC-1.7", "PRV-1.10", "SEC-1.10"]}
+{"question_id": "QB-0185", "verdict": "yes", "answer": "15 minutes", "citations": ["AC-1.5", "IR-1.5"]}
+{"question_id": "QB-0187", "verdict": "no", "answer": "quarterly", "citations": ["AC-1.7", "SEC-1.9"]}
+{"question_id": "QB-0186", "verdict": "yes", "answer": "Dual approval, automatically alerts the CISO and Privacy Officer in real time, records full terminal session video, and expires within 2 hours.", "citations": ["AC-1.6", "VRM-1.6", "AC-1.1", "SEC-1.9", "AC-1.7"]}
+{"question_id": "QB-0188", "verdict": "no", "answer": "1 hour", "citations": ["AC-1.8", "VRM-1.3", "IR-1.2", "IR-1.1"]}
+{"question_id": "QB-0189", "verdict": "no", "answer": "No", "citations": ["AC-1.9", "SEC-1.11", "AC-1.1", "PRV-1.3", "PRV-1.9"]}
+{"question_id": "QB-0190", "verdict": "no", "answer": "No, internal service accounts do not use static API keys. Customer EHR integration keys must rotate at least every 90 days.", "citations": ["AC-1.10", "SEC-1.4", "AC-1.2", "AC-1.7", "SEC-1.3"]}
+{"question_id": "QB-0191", "verdict": "no", "answer": "SMART on FHIR and SCIM 2.0 are supported across all customer tiers, not restricted to Enterprise-tier hospitals only.", "citations": ["VRM-1.7", "SEC-1.4"]}
+{"question_id": "QB-0192", "verdict": "no", "answer": "The policy does not specify time limits for temporary access to a clinician's tablet.", "citations": ["AC-1.5", "SEC-1.6"]}
+{"question_id": "QB-0194", "verdict": "no", "answer": "no", "citations": ["SEC-1.4", "IR-1.3", "AC-1.10", "VRM-1.2"]}
+{"question_id": "QB-0193", "verdict": "yes", "answer": "Yes, all electronic Protected Health Information (ePHI) and patient personal data are encrypted at rest using FIPS 140-3 validated AES-256 encryption with dedicated per-region AWS KMS keys rotated annually and separate envelope keys per healthcare organization.", "citations": ["SEC-1.3", "SEC-1.4", "SEC-1.7", "AC-1.10", "SEC-1.11"]}
+{"question_id": "QB-0196", "verdict": "no", "answer": "no", "citations": ["AC-1.9", "IR-1.5"]}
+{"question_id": "QB-0195", "verdict": "no", "answer": "Veridian operates isolated regional production stacks in AWS us-west-2 (North America), eu-west-1 (EEA/UK), and ap-south-1 Mumbai (India).", "citations": ["PRV-1.8", "PRV-1.1"]}
+{"question_id": "QB-0198", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.7", "SEC-1.12", "SEC-1.3"]}
+{"question_id": "QB-0197", "verdict": "yes", "answer": "Decommissioned corporate laptops and storage media are sanitized in accordance with NIST SP 800-88 Rev. 1 Purge/Destroy standards with certificates of destruction retained for 6 years.", "citations": ["SEC-1.12"]}
+{"question_id": "QB-0200", "verdict": "no", "answer": "no", "citations": ["AC-1.9"]}
+{"question_id": "QB-0199", "verdict": "yes", "answer": "Analytics datasets are de-identified strictly under the HIPAA Safe Harbor method (removing all 18 identifiers).", "citations": ["AC-1.10", "SEC-1.11", "SEC-1.1", "SEC-1.2", "SEC-1.3"]}
+{"question_id": "QB-0201", "verdict": "no", "answer": "no", "citations": ["AC-1.9", "SEC-1.11"]}
+{"question_id": "QB-0203", "verdict": "yes", "answer": "6 years", "citations": ["SEC-1.8", "SEC-1.10", "AC-1.9", "AC-1.1"]}
+{"question_id": "QB-0202", "verdict": "yes", "answer": "Veridian operates isolated regional production stacks in AWS us-west-2 (North America), eu-west-1 (EEA/UK), and ap-south-1 Mumbai (India).", "citations": ["VRM-1.5"]}
+{"question_id": "QB-0204", "verdict": "yes", "answer": "99.99% uptime SLA for Enterprise health systems", "citations": ["[AC-1.3]", "[IR-1.7]"]}
+{"question_id": "QB-0206", "verdict": "no", "answer": "No", "citations": ["SEC-1.10"]}
+{"question_id": "QB-0205", "verdict": "no", "answer": "All hardware, cloud assets, and software components are tracked in a real-time CMDB audited monthly.", "citations": ["VRM-1.10", "VRM-1.9", "AC-1.2", "VRM-1.4", "SEC-1.7"]}
+{"question_id": "QB-0208", "verdict": "no", "answer": "No", "citations": ["AC-1.1", "SEC-1.6", "VRM-1.2", "IR-1.7"]}
+{"question_id": "QB-0207", "verdict": "yes", "answer": "Yes", "citations": ["VRM-1.8", "SEC-1.10", "VRM-1.2", "SEC-1.6", "SEC-1.12"]}
+{"question_id": "QB-0210", "verdict": "no", "answer": "No", "citations": ["IR-1.1", "VRM-1.5", "PRV-1.7", "IR-1.10"]}
+{"question_id": "QB-0209", "verdict": "yes", "answer": "Veridian operates isolated regional production stacks in AWS us-west-2 (North America), eu-west-1 (EEA/UK), and ap-south-1 Mumbai (India). Patient records remain strictly within the customer contracted geographic region.", "citations": ["[SEC-1.5]", "[SEC-1.10]", "[PRV-1.5]"]}
+{"question_id": "QB-0212", "verdict": "yes", "answer": "semi-annual", "citations": ["IR-1.3", "IR-1.1"]}
+{"question_id": "QB-0211", "verdict": "no", "answer": "Veridian notifies affected healthcare customers within 24 hours of confirming a security incident involving unauthorized access to ePHI or personal data, and supports regulatory notifications within 72 hours (GDPR Art. 33 / DPDP Act Sec. 8(6)) and HIPAA Breach Notification Rule timelines.", "citations": ["AC-1.2", "PRV-1.2", "AC-1.8", "PRV-1.3"]}
+{"question_id": "QB-0213", "verdict": "no", "answer": "No", "citations": ["AC-1.4", "PRV-1.6", "AC-1.5", "PRV-1.9"]}
+{"question_id": "QB-0214", "verdict": "yes", "answer": "1 hour", "citations": ["IR-1.5"]}
+{"question_id": "QB-0215", "verdict": "yes", "answer": "semi-annually", "citations": ["IR-1.6", "SEC-1.5"]}
+{"question_id": "QB-0217", "verdict": "yes", "answer": "5 business days", "citations": ["IR-1.9"]}
+{"question_id": "QB-0216", "verdict": "yes", "answer": "Forensic Preservation & Legal Hold: Affected infrastructure snapshots, memory dumps, and audit trails are preserved in write-once legal-hold storage with documented chain of custody.", "citations": ["IR-1.8", "IR-1.10", "IR-1.1", "IR-1.3", "IR-1.9"]}
+{"question_id": "QB-0218", "verdict": "no", "answer": "No", "citations": ["IR-1.10", "IR-1.1"]}
+{"question_id": "QB-0219", "verdict": "yes", "answer": "Yes", "citations": ["PRV-1.1", "PRV-1.3"]}
+{"question_id": "QB-0220", "verdict": "yes", "answer": "Yes", "citations": ["PRV-1.2", "IR-1.2", "PRV-1.9", "SEC-1.9", "SEC-1.2"]}
+{"question_id": "QB-0222", "verdict": "yes", "answer": "15 days (and never exceeding 30 days)", "citations": ["AC-1.4", "PRV-1.1", "AC-1.9", "SEC-1.8"]}
+{"question_id": "QB-0221", "verdict": "yes", "answer": "Veridian collects free, specific, informed, unconditional, and unambiguous consent with itemized notices specifying exact data categories, processing purpose, and withdrawal mechanics under DPDP Act Section 6 and GDPR Article 7.", "citations": ["PRV-1.3", "PRV-1.5", "PRV-1.8", "IR-1.2", "PRV-1.1"]}
+{"question_id": "QB-0224", "verdict": "yes", "answer": "6 years", "citations": ["AC-1.6", "SEC-1.8", "SEC-1.11", "IR-1.5", "AC-1.1"]}
+{"question_id": "QB-0223", "verdict": "yes", "answer": "Veridian patient intake workflow requires verifiable parental or lawful guardian consent (DPDP Act Section 9) and prohibits behavioral tracking or targeted advertising of minors.", "citations": ["PRV-1.5", "PRV-1.3", "PRV-1.8", "PRV-1.10", "PRV-1.1"]}
+{"question_id": "QB-0225", "verdict": "yes", "answer": "annual", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0227", "verdict": "no", "answer": "No", "citations": ["[PRV-1.3]", "[IR-1.5]"]}
+{"question_id": "QB-0226", "verdict": "no", "answer": "45 days advance written notice of any new subprocessor with an explicit right to object.", "citations": ["PRV-1.9", "PRV-1.7", "PRV-1.2", "PRV-1.3", "SEC-1.11"]}
+{"question_id": "QB-0228", "verdict": "no", "answer": "No", "citations": ["[SEC-1.5]", "[AC-1.2]"]}
+{"question_id": "QB-0229", "verdict": "no", "answer": "Veridian HealthOps Corp. maintains a dedicated Security & Privacy Committee chaired by the CISO and Chief Privacy Officer (CPO), meeting monthly and reporting quarterly to the Board of Directors.", "citations": ["SEC-1.1"]}
+{"question_id": "QB-0231", "verdict": "no", "answer": "No", "citations": ["SEC-1.2", "VRM-1.7", "IR-1.5"]}
+{"question_id": "QB-0230", "verdict": "yes", "answer": "SOC 2 Type II (all five Trust Services Criteria), ISO/IEC 27001:2022, ISO/IEC 27701:2019, and HITRUST CSF r2 certifications", "citations": ["SEC-1.1", "VRM-1.4", "IR-1.1", "IR-1.2"]}
+{"question_id": "QB-0233", "verdict": "no", "answer": "No", "citations": ["VRM-1.9", "SEC-1.9"]}
+{"question_id": "QB-0232", "verdict": "yes", "answer": "HIPAA, GDPR, DPDP Act, phishing simulations, background checks, OIG exclusion screening", "citations": ["SEC-1.9", "AC-1.2", "VRM-1.9", "IR-1.10"]}
+{"question_id": "QB-0234", "verdict": "no", "answer": "No", "citations": ["SEC-1.2", "IR-1.8", "PRV-1.1"]}
+{"question_id": "QB-0236", "verdict": "no", "answer": "Yes", "citations": []}
+{"question_id": "QB-0235", "verdict": "yes", "answer": "Development, testing, and production deployment duties are strictly segregated. Code authors cannot approve their own pull requests or deploy directly to production without automated CI/CD gates.", "citations": ["VRM-1.1", "SEC-1.5", "VRM-1.2", "SEC-1.10", "VRM-1.8"]}
+{"question_id": "QB-0237", "verdict": "no", "answer": "No", "citations": ["VRM-1.2", "VRM-1.5", "SEC-1.10"]}
+{"question_id": "QB-0238", "verdict": "no", "answer": "Container images are run daily and cloud hosts are run weekly.", "citations": ["VRM-1.3", "VRM-1.8", "VRM-1.10"]}
+{"question_id": "QB-0239", "verdict": "no", "answer": "Independent third-party penetration testing (covering web, mobile, FHIR APIs, and cloud configuration) is conducted semi-annually (twice per year).", "citations": ["VRM-1.4", "SEC-1.2", "VRM-1.5"]}
+{"question_id": "QB-0240", "verdict": "no", "answer": "No", "citations": ["IR-1.7"]}
+{"question_id": "QB-0241", "verdict": "no", "answer": "Emergency security patches follow an expedited approval path with post-implementation review within 24 hours.", "citations": ["AC-1.6", "SEC-1.1"]}
+{"question_id": "QB-0242", "verdict": "yes", "answer": "SPDX Cosign", "citations": ["VRM-1.8", "SEC-1.10", "SEC-1.5", "VRM-1.1"]}
+{"question_id": "QB-0243", "verdict": "no", "answer": "No", "citations": ["VRM-1.2", "IR-1.8", "SEC-1.10"]}
+{"question_id": "QB-0244", "verdict": "no", "answer": "24-hour", "citations": ["VRM-1.5", "IR-1.9", "SEC-1.1", "SEC-1.11"]}
+{"question_id": "QB-0245", "verdict": "no", "answer": "Patch SLAs: Critical within 24 hours, High within 7 days, Medium within 30 days, Low within 90 days.", "citations": ["VRM-1.3", "SEC-1.4", "AC-1.10", "VRM-1.5", "VRM-1.8"]}
+{"question_id": "QB-0246", "verdict": "yes", "answer": "Tier 1 vendors require annual SOC 2 Type II or HITRUST verification, BAA execution, and penetration test review.", "citations": ["VRM-1.7", "IR-1.5", "PRV-1.7", "SEC-1.9"]}
+{"question_id": "QB-0248", "verdict": "yes", "answer": "Yes", "citations": ["SEC-1.11"]}
+{"question_id": "QB-0247", "verdict": "yes", "answer": "Yes", "citations": ["PRV-1.9", "SEC-1.9"]}
+{"question_id": "QB-0249", "verdict": "no", "answer": "No", "citations": ["VRM-1.7", "IR-1.5"]}
+{"question_id": "QB-0250", "verdict": "yes", "answer": "Local passwords must be at least 12 characters with complexity checks, checked against compromised password feeds, hashed with Argon2id, and locked for 30 minutes after 5 failed login attempts.", "citations": ["AC-1.4", "VRM-1.5", "SEC-1.2"]}
+{"question_id": "QB-0251", "verdict": "no", "answer": "No, privacy reviews are not conducted before onboarding new third-party EHR integrations.", "citations": ["VRM-1.4", "SEC-1.1"]}
+{"question_id": "QB-0253", "verdict": "no", "answer": "32", "citations": ["[AC-1.7]", "[PRV-1.1]"]}
+{"question_id": "QB-0252", "verdict": "no", "answer": "Veridian plans to onboard a new ePHI subprocessor by signing downstream HIPAA BAAs and GDPR DPAs, and receiving 45 days advance written notice of any new subprocessor with an explicit right to object.", "citations": ["AC-1.9", "PRV-1.9", "AC-1.10", "PRV-1.7", "AC-1.3"]}
+{"question_id": "QB-0254", "verdict": "no", "answer": "The provided policy excerpts do not contain information about the aggregate coverage limit of Veridian HealthOps's cyber and medical malpractice insurance.", "citations": ["PRV-1.10", "SEC-1.1", "VRM-1.5"]}
+{"question_id": "QB-0255", "verdict": "no", "answer": "dpo@veridianhealthops.example, dpo@veridianhealthops.example", "citations": ["AC-1.1", "SEC-1.1", "PRV-1.3", "PRV-1.7"]}
+{"question_id": "QB-0256", "verdict": "no", "answer": "Independent third-party penetration testing (covering web, mobile, FHIR APIs, and cloud configuration)", "citations": ["[VRM-1.7] Tiered Third-Party Risk Management: Vendors are classified into Tier 1 (ePHI/production access), Tier 2 (internal confidential data), and Tier 3 (low risk). Tier 1 vendors require annual SOC 2 Type II or HITRUST verification, BAA execution, and penetration test review."]}
+{"question_id": "QB-0257", "verdict": "no", "answer": "no", "citations": ["SEC-1.8", "SEC-1.10", "AC-1.9", "AC-1.1"]}
+{"question_id": "QB-0258", "verdict": "no", "answer": "No", "citations": ["[SEC-1.3]", "[AC-1.10]"]}
+{"question_id": "QB-0259", "verdict": "no", "answer": "No", "citations": ["PRV-1.1", "AC-1.7"]}
+{"question_id": "QB-0260", "verdict": "no", "answer": "No", "citations": ["AC-1.2", "PRV-1.2", "AC-1.9"]}
+{"question_id": "QB-0261", "verdict": "no", "answer": "No physical address is provided for Veridian HealthOps's corporate headquarters.", "citations": ["PRV-1.3", "PRV-1.1"]}
+{"question_id": "QB-0262", "verdict": "no", "answer": "No specific foundation model provider supplies Veridian's isolated enterprise AI scheduling endpoints.", "citations": ["PRV-1.3"]}
+{"question_id": "QB-0263", "verdict": "no", "answer": "15 minutes", "citations": ["AC-1.5", "AC-1.9", "IR-1.7", "PRV-1.6"]}
+{"question_id": "QB-0264", "verdict": "no", "answer": "no", "citations": ["IR-1.6", "PRV-1.3"]}
+{"question_id": "QB-0265", "verdict": "no", "answer": "0%", "citations": ["VRM-1.2", "SEC-1.5"]}
+{"question_id": "QB-0266", "verdict": "no", "answer": "No", "citations": ["[IR-1.2]", "[PRV-1.8]"]}
+{"question_id": "QB-0267", "verdict": "no", "answer": "72 hours", "citations": ["AC-1.2", "VRM-1.7", "PRV-1.3"]}
+{"question_id": "QB-0268", "verdict": "no", "answer": "No", "citations": ["IR-1.1", "VRM-1.5", "SEC-1.9", "AC-1.8"]}
+{"question_id": "QB-0269", "verdict": "no", "answer": "continuous host-based and network Intrusion Detection Systems (IDS)", "citations": ["IR-1.3"]}
+{"question_id": "QB-0270", "verdict": "no", "answer": "1", "citations": ["PRV-1.7"]}

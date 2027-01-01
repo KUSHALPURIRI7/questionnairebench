@@ -1,0 +1,5 @@
+system,category,evaluated_questions,composite_score,overall_verdict_accuracy,answerable_verdict_accuracy,key_fact_recall,citation_precision_micro,citation_recall_micro,citation_f1_micro,citation_f1_macro,unanswerable_refusal_accuracy,hallucination_rate,spurious_citation_rate_on_unanswerable,fabricated_citation_rate
+BM25-Citation-v1,non_llm_lexical,360,70.95,63.06,72.57,88.23,93.31,84.04,88.43,90.51,25.0,75.0,75.0,0.0
+"Qwen2.5-0.5B-Instruct (BM25-RAG, k=5)",open_weight_llm_rag,360,34.57,41.11,51.39,39.06,26.16,68.07,37.79,39.71,0.0,100.0,100.0,0.66
+"Llama-3.2-1B-Instruct (BM25-RAG, k=5)",open_weight_llm_rag,360,40.58,66.11,81.25,16.07,30.73,55.72,39.61,41.98,5.56,94.44,95.83,11.61
+"Qwen2.5-1.5B-Instruct (BM25-RAG, k=5)",open_weight_llm_rag,360,65.85,64.44,73.96,70.08,83.71,78.92,81.24,85.67,26.39,73.61,73.61,0.0

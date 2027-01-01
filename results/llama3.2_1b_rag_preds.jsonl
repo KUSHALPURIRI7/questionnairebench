@@ -1,0 +1,360 @@
+{"question_id": "QB-0091", "verdict": "yes", "answer": "[AC-1.1, PRV-1.8]", "citations": ["AC-1.1", "PRV-1.8"]}
+{"question_id": "QB-0092", "verdict": "yes", "answer": "[AC-1.2] Hardware security keys (YubiKey / FIDO2) are required for all employees accessing Google Workspace, GitHub, GCP, and Cloudflare.", "citations": ["[AC-1.2]"]}
+{"question_id": "QB-0094", "verdict": "yes", "answer": "[AC-1.4] Password & API Token Security: Customer passwords require a minimum of 14 characters and are hashed with bcrypt (cost factor 12).", "citations": ["[AC-1.4]", "AC-1.4"]}
+{"question_id": "QB-0093", "verdict": "yes", "answer": "AC-1.3, PRV-1.2, SEC-1.2, SEC-1.8", "citations": ["AC-1.3", "PRV-1.2", "SEC-1.2", "SEC-1.8"]}
+{"question_id": "QB-0095", "verdict": "yes", "answer": "[AC-1.5] Web sessions expire after 30 minutes of inactivity.", "citations": ["[AC-1.5]"]}
+{"question_id": "QB-0096", "verdict": "no", "answer": "[AC-1.6] Production Break-Glass Access: Direct SSH to production nodes is disabled.", "citations": ["[AC-1.6]"]}
+{"question_id": "QB-0098", "verdict": "yes", "answer": "[AC-1.8] 4 hours", "citations": ["[AC-1.8]"]}
+{"question_id": "QB-0097", "verdict": "yes", "answer": "semi-annually (every 6 months)", "citations": ["AC-1.7", "AC-1.7"]}
+{"question_id": "QB-0100", "verdict": "no", "answer": "[AC-1.10]", "citations": ["AC-1.10"]}
+{"question_id": "QB-0099", "verdict": "yes", "answer": "[AC-1.9] Internal Secrets Hygiene: Internal engineering secrets are stored in an isolated internal Heliovault instance; automated GitHub secret scanning with push protection blocks commits containing credentials.", "citations": ["[AC-1.9]"]}
+{"question_id": "QB-0102", "verdict": "yes", "answer": "AC-1.3", "citations": ["AC-1.3"]}
+{"question_id": "QB-0101", "verdict": "no", "answer": "See [SEC-1.7] Workstation & Endpoint Controls", "citations": ["AC-1.8 Employee Offboarding", "VRM-1.10 Infrastructure Asset Tracking", "AC-1.6 Production Break-Glass Access"]}
+{"question_id": "QB-0103", "verdict": "yes", "answer": "[SEC-1.3, SEC-1.1, PRV-1.5]", "citations": ["AC-1.1", "PRV-1.5"]}
+{"question_id": "QB-0104", "verdict": "no", "answer": "[AC-1.9] Internal Secrets Hygiene: Internal engineering secrets are stored in an isolated internal Heliovault instance; automated GitHub secret scanning with push protection blocks commits containing credentials.", "citations": ["[AC-1.9]"]}
+{"question_id": "QB-0106", "verdict": "no", "answer": "[SEC-1.1, SEC-1.3]", "citations": ["heliovault-cloud", "AC-1.1", "SEC-1.1", "AC-1.3"]}
+{"question_id": "QB-0105", "verdict": "yes", "answer": "[SEC-1.9, PRV-1.2, PRV-1.3, PRV-1.6]", "citations": ["SEC-1.9", "PRV-1.2", "PRV-1.3", "PRV-1.6"]}
+{"question_id": "QB-0107", "verdict": "yes", "answer": "When a user deletes a secret or closes their Heliovault Cloud workspace, all workspace data is purged within 14 days from primary storage and cycles out of encrypted backups within 35 days.", "citations": ["[PRV-1.5]", "[AC-1.10]", "[PRV-1.3]", "[SEC-1.3]"]}
+{"question_id": "QB-0108", "verdict": "no", "answer": "[AC-1.5] Production services run on Google Cloud Platform (GCP) in us-central1 using Google Kubernetes Engine (GKE) Autopilot. Production and staging reside in separate GCP projects; customer production secrets are never copied into development or staging environments.", "citations": ["[SEC-1.5]", "[AC-1.5]"]}
+{"question_id": "QB-0110", "verdict": "yes", "answer": "AC-1.1", "citations": ["AC-1.1"]}
+{"question_id": "QB-0109", "verdict": "yes", "answer": "[SEC-1.8, PRV-1.8]", "citations": ["SEC-1.8", "PRV-1.8"]}
+{"question_id": "QB-0112", "verdict": "yes", "answer": "[AC-1.1, AC-1.2]", "citations": ["AC-1.1", "AC-1.2"]}
+{"question_id": "QB-0111", "verdict": "no", "answer": "AC-1.10, AC-1.4, SEC-1.3, SEC-1.1", "citations": ["AC-1.10", "AC-1.4", "SEC-1.3", "SEC-1.1"]}
+{"question_id": "QB-0113", "verdict": "yes", "answer": "[SEC-1.6, AC-1.5]", "citations": ["AC-1.5", "SEC-1.6"]}
+{"question_id": "QB-0114", "verdict": "no", "answer": "See [SEC-1.11] Physical Security: Heliovault Cloud is a fully remote company with no physical corporate offices or self-managed server rooms.", "citations": ["[SEC-1.11]"]}
+{"question_id": "QB-0115", "verdict": "no", "answer": "[AC-1.10, PRV-1.7, IR-1.8, AC-1.4]", "citations": ["AC-1.10", "PRV-1.7", "IR-1.8", "AC-1.4"]}
+{"question_id": "QB-0117", "verdict": "yes", "answer": "[AC-1.10] The Heliovault web application uses strictly necessary session cookies only and does not embed third-party advertising trackers inside the authenticated console.", "citations": ["[AC-1.10]"]}
+{"question_id": "QB-0116", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[AC-1.1, AC-1.2, AC-1.3, AC-1.4, AC-1.5, AC-1.6, AC-1.7, AC-1.8, AC-1.9, AC-1.10, AC-1.11, AC-1.12, AC-1.13, AC-1.14, AC-1.15, AC-1.16, AC-1.17, AC-1.18, AC-1.19, AC-1.20, AC-1.21, AC-1.22, AC-1.23, AC-1.24, AC-", "citations": []}
+{"question_id": "QB-0119", "verdict": "no", "answer": "[[PRV-1.7]]", "citations": ["[PRV-1.7]"]}
+{"question_id": "QB-0120", "verdict": "yes", "answer": "AC-1.1", "citations": ["AC-1.1"]}
+{"question_id": "QB-0118", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-1.8, SEC-", "citations": []}
+{"question_id": "QB-0121", "verdict": "yes", "answer": "[IR-1.2, PRV-1.8]", "citations": ["IR-1.2", "PRV-1.8"]}
+{"question_id": "QB-0122", "verdict": "yes", "answer": "[IR-1.3]", "citations": ["AC-1.1"]}
+{"question_id": "QB-0123", "verdict": "yes", "answer": "[AC-1.1, [AC-1.1]]", "citations": ["AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0124", "verdict": "yes", "answer": "[AC-1.1, AC-1.9]", "citations": ["AC-1.1", "AC-1.9"]}
+{"question_id": "QB-0125", "verdict": "yes", "answer": "Monthly", "citations": ["IR-1.6"]}
+{"question_id": "QB-0127", "verdict": "yes", "answer": "[AC-1.1, AC-1.3]", "citations": ["AC-1.1", "AC-1.3"]}
+{"question_id": "QB-0126", "verdict": "yes", "answer": "Within 72 hours of a Sev-1 incident, an internal post-mortem is required and a customer-facing incident summary is required within 5 business days.", "citations": ["IR-1.7", "IR-1.10"]}
+{"question_id": "QB-0128", "verdict": "yes", "answer": "The CEO or CTO is authorized to issue public or regulatory statements regarding a confirmed security incident.", "citations": ["[IR-1.10]", "[IR-1.9]", "[IR-1.7]", "[IR-1.1]", "[IR-1.2]"]}
+{"question_id": "QB-0130", "verdict": "yes", "answer": "PRV-1.2", "citations": ["[PRV-1.2]"]}
+{"question_id": "QB-0129", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"no\",\n  \"answer\": \"[AC-1.1, SEC-1.9, PRV-1.1, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PR", "citations": []}
+{"question_id": "QB-0131", "verdict": "yes", "answer": "[PRV-1.3, PRV-1.6, SEC-1.9, VRM-1.8]", "citations": ["PRV-1.3", "PRV-1.6", "SEC-1.9", "VRM-1.8"]}
+{"question_id": "QB-0133", "verdict": "no", "answer": "[PRV-1.6, PRV-1.2, PRV-1.7, PRV-1.5]", "citations": ["PRV-1.6", "PRV-1.2", "PRV-1.7", "PRV-1.5"]}
+{"question_id": "QB-0132", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"Within 30 calendar days\",\n  \"citations\": [\"[PRV-1.4]\", \"[PRV-1.9]\", \"[PRV-1.5]\", \"[PRV-1.4]\", \"[PRV-1.9]\", \"[PRV-1.5]\", \"[PRV-1.4]\", \"[PRV-1.9]\", \"[PRV-1.5]\", \"[PRV-1.4]\", \"[PRV-1.9]\", \"[PRV-1.5]\", \"[PRV-1.4]\", \"[PRV-1.9]\", \"[PRV-1.5]\", \"[PRV-1.4]\", \"[PRV-1.", "citations": []}
+{"question_id": "QB-0134", "verdict": "yes", "answer": "[PRV-1.7, PRV-1.9]", "citations": ["PRV-1.7", "PRV-1.9"]}
+{"question_id": "QB-0136", "verdict": "yes", "answer": "[PRV-1.9] Data Principal Rights (India DPDP Act) 1.9.1. Data access, correction, erasure, and grievance redressal are honored within 30 days for users located in India.", "citations": ["[PRV-1.9]"]}
+{"question_id": "QB-0135", "verdict": "yes", "answer": "[AC-1.8, PRV-1.8, PRV-1.7, VRM-1.1, VRM-1.7]", "citations": ["AC-1.8", "PRV-1.8", "PRV-1.7", "VRM-1.1", "VRM-1.7"]}
+{"question_id": "QB-0137", "verdict": "no", "answer": "AC-1.10", "citations": ["AC-1.10"]}
+{"question_id": "QB-0139", "verdict": "yes", "answer": "The CTO", "citations": ["[SEC-1.1]", "[AC-1.7]"]}
+{"question_id": "QB-0138", "verdict": "yes", "answer": "[AC-1.3] Customer SSO & Provisioning: SAML 2.0 SSO is available on Team and Enterprise plans; SCIM automated directory sync is available on Enterprise plans only.", "citations": ["[AC-1.3]", "[PRV-1.9]"]}
+{"question_id": "QB-0140", "verdict": "yes", "answer": "AC-1.2", "citations": ["[SEC-1.2]"]}
+{"question_id": "QB-0142", "verdict": "no", "answer": "[AC-1.8] Departing employees have Google Workspace, GitHub, and GCP access revoked within 4 hours of termination notice (and immediately for involuntary separations).", "citations": ["[AC-1.8]"]}
+{"question_id": "QB-0141", "verdict": "no", "answer": "[AC-1.1, PRV-1.6, AC-1.5, AC-1.9]", "citations": ["AC-1.1: [AC-1.1]", "PRV-1.6: [PRV-1.6]", "AC-1.5: [AC-1.5]", "AC-1.9: [AC-1.9]"]}
+{"question_id": "QB-0143", "verdict": "no", "answer": "[AC-1.5, AC-1.6]", "citations": ["AC-1.5", "AC-1.6"]}
+{"question_id": "QB-0144", "verdict": "no", "answer": "See [SEC-1.1] for the CTO serving as the executive owner of Heliovault Cloud's security program, supported by the Head of Infrastructure Security.", "citations": ["SEC-1.1"]}
+{"question_id": "QB-0146", "verdict": "yes", "answer": "[AC-1.1, VRM-1.1, VRM-1.7, VRM-1.10]", "citations": ["AC-1.1", "VRM-1.1", "VRM-1.7", "VRM-1.10"]}
+{"question_id": "QB-0145", "verdict": "no", "answer": "See [PRV-1.6], [AC-1.5], [SEC-1.2], [AC-1.5], [IR-1.5], and [VRM-1.9] for HIPAA BAA and ISO 27001 certification requirements.", "citations": ["PRV-1.6", "AC-1.5", "SEC-1.2", "AC-1.5", "IR-1.5", "VRM-1.9"]}
+{"question_id": "QB-0147", "verdict": "yes", "answer": "[AC-1.2, AC-1.9, AC-1.9, AC-1.12]", "citations": ["AC-1.2", "AC-1.9", "AC-1.9", "AC-1.12"]}
+{"question_id": "QB-0149", "verdict": "yes", "answer": "[[PRV-1.10, 2026]]", "citations": ["[PRV-1.10]"]}
+{"question_id": "QB-0148", "verdict": "yes", "answer": "[AC-1.1, AC-1.3, AC-1.4, AC-1.7]", "citations": ["AC-1.1: [AC-1.1]", "AC-1.3: [AC-1.3]", "AC-1.4: [IR-1.1]", "AC-1.7: [VRM-1.7]"]}
+{"question_id": "QB-0150", "verdict": "yes", "answer": "Yes, Heliovault Cloud offers a paid bug bounty program on HackerOne.", "citations": ["AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0151", "verdict": "no", "answer": "See [AC-1.6] Production Break-Glass Access: Direct SSH to production nodes is disabled.", "citations": ["[AC-1.6]"]}
+{"question_id": "QB-0152", "verdict": "no", "answer": "[AC-1.9] SBOM Generation: Heliovault Cloud does not currently publish customer-facing SBOMs.", "citations": ["[AC-1.9]"]}
+{"question_id": "QB-0153", "verdict": "yes", "answer": "See [AC-1.2] for hardware security key (YubiKey/FIDO2) requirements and [SEC-1.3] for zero-knowledge envelope encryption and KEK rotation.", "citations": ["AC-1.2", "SEC-1.3"]}
+{"question_id": "QB-0154", "verdict": "yes", "answer": "AC-1.4", "citations": ["AC-1.4"]}
+{"question_id": "QB-0156", "verdict": "yes", "answer": "[AC-1.1, AC-1.7]", "citations": ["AC-1.1", "AC-1.7"]}
+{"question_id": "QB-0155", "verdict": "yes", "answer": "The fix is governed by CI scanning, GitOps, and patching SLAs.", "citations": ["AC-1.9", "VRM-1.2", "VRM-1.3", "VRM-1.6"]}
+{"question_id": "QB-0157", "verdict": "yes", "answer": "15 days", "citations": ["PRV-1.8"]}
+{"question_id": "QB-0159", "verdict": "no", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0158", "verdict": "yes", "answer": "[GCP, Cloudflare, Stripe, Postmark]", "citations": ["[PRV-1.1]", "[PRV-1.8]", "[SEC-1.9]", "[SEC-1.1]"]}
+{"question_id": "QB-0161", "verdict": "yes", "answer": "[AC-1.8, VRM-1.1, VRM-1.4, PRV-1.10]", "citations": ["AC-1.8", "VRM-1.1", "VRM-1.4", "PRV-1.10"]}
+{"question_id": "QB-0160", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[AC-1.1, PRV-1.8, SEC-1.11, IR-1.10, AC-1.2, AC-1.3, AC-1.4, AC-1.5, AC-1.6, AC-1.7, AC-1.8, AC-1.9, AC-1.10, AC-1.11, AC-1.12, AC-1.13, AC-1.14, AC-1.15, AC-1.16, AC-1.17, AC-1.18, AC-1.19, AC-1.20, AC-1.21, AC", "citations": []}
+{"question_id": "QB-0162", "verdict": "yes", "answer": "[PRV-1.8, AC-1.8, VRM-1.7, SEC-1.1, VRM-1.5]", "citations": ["PRV-1.8", "AC-1.8", "VRM-1.7", "SEC-1.1", "VRM-1.5"]}
+{"question_id": "QB-0163", "verdict": "yes", "answer": "2027-08-01", "citations": ["[SEC-1.2]", "[SEC-1.2]"]}
+{"question_id": "QB-0165", "verdict": "yes", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0164", "verdict": "yes", "answer": "See [SEC-1.1] for details on cyber liability and E&O insurance coverage.", "citations": ["[SEC-1.1]"]}
+{"question_id": "QB-0166", "verdict": "yes", "answer": "AC-1.1", "citations": ["AC-1.1"]}
+{"question_id": "QB-0167", "verdict": "no", "answer": "AC-1.4", "citations": ["AC-1.4"]}
+{"question_id": "QB-0169", "verdict": "no", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0170", "verdict": "no", "answer": "See [AC-1.10] Support Access Restriction: Heliovault support engineers cannot decrypt or read customer secret values under any circumstances; troubleshooting is restricted to non-sensitive metadata and logs.", "citations": ["[AC-1.10]"]}
+{"question_id": "QB-0171", "verdict": "no", "answer": "[]", "citations": ["AC-1.1"]}
+{"question_id": "QB-0168", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"no\",\n  \"answer\": \"[AC-1.2, SEC-1.3, AC-1.2, SEC-1.1, AC-1.2, SEC-1.2, AC-1.2, SEC-1.1, AC-1.2, SEC-1.2, AC-1.2, SEC-1.2, AC-1.2, SEC-1.1, AC-1.2, SEC-1.2, AC-1.2, SEC-1.1, AC-1.2, SEC-1.2, AC-1.2, SEC-1.2, AC-1.2, SEC-1.1, AC-", "citations": []}
+{"question_id": "QB-0172", "verdict": "yes", "answer": "[AC-1.2]", "citations": ["[IR-1.2]"]}
+{"question_id": "QB-0173", "verdict": "yes", "answer": "AC-1.5", "citations": ["AC-1.5"]}
+{"question_id": "QB-0174", "verdict": "yes", "answer": "No", "citations": ["PRV-1.2", "PRV-1.3"]}
+{"question_id": "QB-0175", "verdict": "yes", "answer": "[AC-1.3], [SEC-1.12]", "citations": ["AC-1.10", "SEC-1.12"]}
+{"question_id": "QB-0176", "verdict": "yes", "answer": "[AC-1.8] 30 days", "citations": ["[AC-1.8]"]}
+{"question_id": "QB-0178", "verdict": "yes", "answer": "VRM-1.8", "citations": ["[VRM-1.8]"]}
+{"question_id": "QB-0177", "verdict": "yes", "answer": "[AC-1.9]. SPIFFE certificates are wrapped with AES-256-GCM KEKs, which rotate every 24 hours.", "citations": ["[AC-1.9]"]}
+{"question_id": "QB-0179", "verdict": "no", "answer": "See [PRV-1.2] DPA & International Transfers: Heliovault Cloud offers a self-serve Data Processing Agreement (DPA) incorporating the 2021 EU Standard Contractual Clauses (SCCs) for all paid plans.", "citations": ["[PRV-1.2]"]}
+{"question_id": "QB-0180", "verdict": "yes", "answer": "[AC-1.2] Workforce MFA: Hardware security keys (YubiKey / FIDO2) are required for all employees accessing Google Workspace, GitHub, GCP, and Cloudflare. Password-only or SMS MFA logins are blocked.", "citations": ["AC-1.2"]}
+{"question_id": "QB-0272", "verdict": "yes", "answer": "[AC-1.2]", "citations": ["[AC-1.2]"]}
+{"question_id": "QB-0271", "verdict": "yes", "answer": "[AC-1.1, PRV-1.6]", "citations": ["AC-1.1", "PRV-1.6"]}
+{"question_id": "QB-0273", "verdict": "yes", "answer": "[AC-1.3], [PRV-1.6]", "citations": ["AC-1.3", "PRV-1.6"]}
+{"question_id": "QB-0274", "verdict": "yes", "answer": "[AC-1.4], [AC-1.4], [AC-1.4]", "citations": ["AC-1.4", "AC-1.4", "AC-1.4"]}
+{"question_id": "QB-0275", "verdict": "yes", "answer": "[AC-1.5] Session Timeout & IP Allowlisting: Web portal sessions expire after 8 hours of inactivity. Enterprise accounts may configure static IP allowlists for API access.", "citations": ["[AC-1.5]", "PRV-1.10"]}
+{"question_id": "QB-0277", "verdict": "yes", "answer": "every 6 months", "citations": ["AC-1.7"]}
+{"question_id": "QB-0276", "verdict": "yes", "answer": "[AC-1.6], [AC-1.1], [SEC-1.5], [SEC-1.8]", "citations": ["AC-1.6", "AC-1.1", "SEC-1.5", "SEC-1.8"]}
+{"question_id": "QB-0278", "verdict": "yes", "answer": "[AC-1.8], [AC-1.8]", "citations": ["AC-1.8", "AC-1.8"]}
+{"question_id": "QB-0280", "verdict": "yes", "answer": "[AC-1.10]", "citations": ["AC-1.10"]}
+{"question_id": "QB-0279", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-1.9, AC-", "citations": []}
+{"question_id": "QB-0281", "verdict": "no", "answer": "[PRV-1.6] Kestrel Logistics Systems is not designed for healthcare ePHI (no HIPAA BAA) or payment cardholder processing (no PCI-DSS scope).", "citations": ["[PRV-1.6]"]}
+{"question_id": "QB-0282", "verdict": "yes", "answer": "[Kestrel-Logistics-1.4]", "citations": ["Kestrel-Logistics:1.4"]}
+{"question_id": "QB-0283", "verdict": "yes", "answer": "[SEC-1.3, AC-1.3, PRV-1.5]", "citations": ["AC-1.3", "PRV-1.5", "SEC-1.3"]}
+{"question_id": "QB-0284", "verdict": "yes", "answer": "[Kestrel-Logistics-1.4, Kestrel-Logistics-1.10]", "citations": ["Kestrel-Logistics-1.4", "Kestrel-Logistics-1.10"]}
+{"question_id": "QB-0285", "verdict": "no", "answer": "[PRV-1.1, SEC-1.12]", "citations": ["PRV-1.1", "SEC-1.12"]}
+{"question_id": "QB-0287", "verdict": "yes", "answer": "[SEC-1.11, AC-1.5]", "citations": ["SEC-1.11", "AC-1.5"]}
+{"question_id": "QB-0286", "verdict": "yes", "answer": "[PRV-1.3, Kestrel-Logistics-AC-1.1]", "citations": ["PRV-1.3", "Kestrel-Logistics-AC-1.1"]}
+{"question_id": "QB-0288", "verdict": "yes", "answer": "[PRV-1.5, PRV-1.3, IR-1.4]", "citations": ["PRV-1.5", "PRV-1.3", "IR-1.4"]}
+{"question_id": "QB-0289", "verdict": "yes", "answer": "[SEC-1.7, SEC-1.3, VRM-1.9, PRV-1.5]", "citations": ["AC-1.1", "AC-1.3", "AC-1.9", "PRV-1.5"]}
+{"question_id": "QB-0290", "verdict": "no", "answer": "[AC-1.3] Customer-managed keys (BYOK) are not currently supported.", "citations": ["[AC-1.3]"]}
+{"question_id": "QB-0291", "verdict": "yes", "answer": "[AC-1.1] Kestrel Logistics Systems has appointed an external EU Data Protection Officer reachable at dpo@kestrellogistics.example to oversee GDPR compliance across its European fleet operations.", "citations": ["[AC-1.1]", "[PRV-1.8]"]}
+{"question_id": "QB-0292", "verdict": "no", "answer": "[SEC-1.1, PRV-1.1, PRV-1.6]", "citations": ["PRV-1.1", "PRV-1.6", "SEC-1.1"]}
+{"question_id": "QB-0293", "verdict": "yes", "answer": "[SEC-1.6, VRM-1.4, VRM-1.2, VRM-1.10]", "citations": ["AC-1.1", "AC-1.1", "AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0294", "verdict": "yes", "answer": "[PRV-1.1] PRV-1.1 Security Management & Policy Cadence: Kestrel Logistics Systems operates an Information Security Management System led by the Head of Information Security. Policies are reviewed and re-approved annually.", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0295", "verdict": "yes", "answer": "Quarterly", "citations": ["Kestrel Logistics: [VRM-1.9]"]}
+{"question_id": "QB-0297", "verdict": "yes", "answer": "[Kestrel-Logistics::VRM-1.8]", "citations": ["Kestrel-Logistics::VRM-1.8"]}
+{"question_id": "QB-0296", "verdict": "yes", "answer": "The monthly uptime targets apply to Standard plans, which must achieve 99.5% monthly uptime, and Enterprise plans, which must achieve 99.9% monthly uptime.", "citations": ["IR-1.7", "AC-1.2", "AC-1.3", "PRV-1.8"]}
+{"question_id": "QB-0299", "verdict": "yes", "answer": "[SEC-1.8, PRV-1.2, PRV-1.7]", "citations": ["SEC-1.8", "PRV-1.2", "PRV-1.7"]}
+{"question_id": "QB-0298", "verdict": "yes", "answer": "Kestrel Logistics Systems is certified to ISO/IEC 27001:2022 for its cloud fleet-management platform. Kestrel does not currently maintain a SOC 2 Type II report or PCI-DSS certification.", "citations": ["[AC-1.1, SEC-1.11]", "[PRV-1.4, PRV-1.4]"]}
+{"question_id": "QB-0300", "verdict": "yes", "answer": "[IR-1.1] Critical incidents are triaged within 1 hour during 24/7 on-call coverage.", "citations": ["[IR-1.1]"]}
+{"question_id": "QB-0301", "verdict": "yes", "answer": "[IR-1.2, PRV-1.4, PRV-1.5]", "citations": ["IR-1.2", "PRV-1.4", "PRV-1.5"]}
+{"question_id": "QB-0302", "verdict": "yes", "answer": "[IR-1.3] IRP Testing: Incident response tabletop exercises are conducted annually.", "citations": ["[IR-1.3]"]}
+{"question_id": "QB-0303", "verdict": "yes", "answer": "[Kestrel-Logistics-1.4, Kestrel-Logistics-1.5, Kestrel-Logistics-1.6]", "citations": ["Kestrel-Logistics-1.4", "Kestrel-Logistics-1.5", "Kestrel-Logistics-1.6"]}
+{"question_id": "QB-0305", "verdict": "yes", "answer": "Quarterly", "citations": ["IR-1.6", "IR-1.3"]}
+{"question_id": "QB-0304", "verdict": "yes", "answer": "[Kestrel-Logistics:IR-1.5, Kestrel-Logistics:PRV-1.2, Kestrel-Logistics:PRV-1.3, Kestrel-Logistics:SEC-1.2]", "citations": ["Kestrel-Logistics:IR-1.5", "Kestrel-Logistics:PRV-1.2", "Kestrel-Logistics:PRV-1.3", "Kestrel-Logistics:SEC-1.2"]}
+{"question_id": "QB-0306", "verdict": "yes", "answer": "Kestrel-Logistics-IR-1.8", "citations": ["Kestrel-Logistics-IR-1.8"]}
+{"question_id": "QB-0307", "verdict": "yes", "answer": "Within 15 minutes", "citations": ["IR-1.9"]}
+{"question_id": "QB-0308", "verdict": "yes", "answer": "IR-1.10", "citations": ["[IR-1.10]"]}
+{"question_id": "QB-0309", "verdict": "yes", "answer": "[PRV-1.1]", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0311", "verdict": "no", "answer": "Kestrel never sells driver GPS location data to third parties.", "citations": ["[PRV-1.3]", "[PRV-1.2]", "[PRV-1.9]", "[PRV-1.5]"]}
+{"question_id": "QB-0310", "verdict": "yes", "answer": "[PRV-1.2, PRV-1.8, PRV-1.1, PRV-1.4, PRV-1.6]", "citations": ["PRV-1.2", "PRV-1.8", "PRV-1.1", "PRV-1.4", "PRV-1.6"]}
+{"question_id": "QB-0312", "verdict": "yes", "answer": "Within 30 calendar days", "citations": ["[PRV-1.4]", "[PRV-1.1]", "[PRV-1.2]", "[PRV-1.1]", "[PRV-1.2]", "[SEC-1.9]"]}
+{"question_id": "QB-0314", "verdict": "yes", "answer": "[PRV-1.7]", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0313", "verdict": "no", "answer": "[PRV-1.6, PRV-1.2, PRV-1.4, PRV-1.2, PRV-1.4]", "citations": ["PRV-1.6", "PRV-1.2", "PRV-1.4", "PRV-1.2", "PRV-1.4"]}
+{"question_id": "QB-0316", "verdict": "yes", "answer": "[PRV-1.9]", "citations": ["[PRV-1.9]"]}
+{"question_id": "QB-0315", "verdict": "yes", "answer": "[PRV-1.8, PRV-1.12, PRV-1.5, PRV-1.4]", "citations": ["PRV-1.8", "SEC-1.12", "PRV-1.5", "PRV-1.4"]}
+{"question_id": "QB-0317", "verdict": "yes", "answer": "[PRV-1.10] Direct web portal registrations present a clear privacy notice detailing data collection purposes and retention periods.", "citations": ["[PRV-1.10]"]}
+{"question_id": "QB-0318", "verdict": "yes", "answer": "Kestrel-Logistics-PRV-1.5", "citations": ["Kestrel-Logistics-PRV-1.5"]}
+{"question_id": "QB-0319", "verdict": "yes", "answer": "The Head of Information Security leads Kestrel's Information Security Management System.", "citations": ["[SEC-1.1]", "[AC-1.7]", "[VRM-1.9]", "[IR-1.10]", "[PRV-1.7]"]}
+{"question_id": "QB-0320", "verdict": "yes", "answer": "[SEC-1.2, SEC-1.1]", "citations": ["[SEC-1.2]", "[SEC-1.1]"]}
+{"question_id": "QB-0321", "verdict": "no", "answer": "[SEC-1.2, SEC-1.3, SEC-1.4]", "citations": ["SEC-1.2", "SEC-1.3", "SEC-1.4"]}
+{"question_id": "QB-0322", "verdict": "no", "answer": "[PRV-1.10] Criminal background checks are not explicitly mentioned as a requirement for all new employees. However, criminal background checks are conducted only for infrastructure administrators where permitted by local law.", "citations": ["[PRV-1.10]"]}
+{"question_id": "QB-0323", "verdict": "yes", "answer": "Kestrel employees complete annual cybersecurity awareness training.", "citations": ["[SEC-1.10]", "[AC-1.2]"]}
+{"question_id": "QB-0324", "verdict": "yes", "answer": "Kestrel Logistics Systems is certified to ISO/IEC 27001:2022 for its cloud fleet-management platform.", "citations": ["[SEC-1.2]"]}
+{"question_id": "QB-0325", "verdict": "no", "answer": "[SEC-1.2, PRV-1.6, PRV-1.1, PRV-1.3]", "citations": ["SEC-1.2", "PRV-1.6", "PRV-1.1", "PRV-1.3"]}
+{"question_id": "QB-0326", "verdict": "yes", "answer": "[Kestrel-Logistics::VRM-1.1, Kestrel-Logistics::AC-1.9]", "citations": ["[Kestrel-Logistics::VRM-1.1, Kestrel-Logistics::AC-1.9]"]}
+{"question_id": "QB-0327", "verdict": "yes", "answer": "[[Kestrel-Logistics-1.2, [AC-1.1]]", "citations": ["[Kestrel-Logistics-1.2, [AC-1.1]]"]}
+{"question_id": "QB-0328", "verdict": "yes", "answer": "[Kestrel-Logistics-1.1, Kestrel-Logistics-1.3, Kestrel-Logistics-1.5]", "citations": ["Kestrel-Logistics-1.1", "Kestrel-Logistics-1.3", "Kestrel-Logistics-1.5"]}
+{"question_id": "QB-0330", "verdict": "no", "answer": "[Kestrel-Logistics-AC-1.1]", "citations": ["Kestrel-Logistics-AC-1.1"]}
+{"question_id": "QB-0329", "verdict": "yes", "answer": "[Kestrel-Logistics::VRM-1.4, Kestrel-Logistics::VRM-1.10, Kestrel-Logistics::IR-1.9, Kestrel-Logistics::SEC-1.4]", "citations": ["Kestrel-Logistics::VRM-1.4", "Kestrel-Logistics::VRM-1.10", "Kestrel-Logistics::IR-1.9", "Kestrel-Logistics::SEC-1.4"]}
+{"question_id": "QB-0331", "verdict": "yes", "answer": "Regular production releases and emergency fixes are approved and rolled out through the following process, which involves Head of Engineering approval for emergency fixes and semi-annual review of access reviews for regular releases.", "citations": ["AC-1.7", "IR-1.4"]}
+{"question_id": "QB-0333", "verdict": "yes", "answer": "Kestrel-VRM-1.3", "citations": ["kestrel-logistics"]}
+{"question_id": "QB-0334", "verdict": "yes", "answer": "[Kestrel-Logistics::VRM-1.8]", "citations": ["Kestrel-Logistics::VRM-1.8"]}
+{"question_id": "QB-0332", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[Kestrel-Logistics::VRM-1.10, Kestrel-Logistics::VRM-1.4, Kestrel-Logistics::VRM-1.9, Kestrel-Logistics::VRM-1.8, Kestrel-Logistics::IR-1.9]\",\n  \"citations\": [\n    \"Kestrel-Logistics::VRM-1.10\",\n    \"Kestrel-Logistics::VRM-1.4\",\n    \"Kestrel-Logistics::VRM-1.9\",\n    \"Kestrel-Logistics::VRM-1.8\",\n    \"Kestrel-Log", "citations": []}
+{"question_id": "QB-0335", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[Kestrel-Logistics-VRM-1.10, Kestrel-Logistics-VRM-1.8, Kestrel-Logistics-VRM-1.1, Kestrel-Logistics-VRM-1.4, Kestrel-Logistics-VRM-1.3]\",\n  \"citations\": [\n    \"Kestrel-Logistics-VRM-1.10\",\n    \"Kestrel-Logistics-VRM-1.8\",\n    \"Kestrel-Logistics-VRM-1.1\",\n    \"Kestrel-Logistics-VRM-1.4\",\n    \"Kestrel-", "citations": []}
+{"question_id": "QB-0336", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[Kestrel-Logistics::VRM-1.7, Kestrel-Logistics::PRV-1.7, Kestrel-Logistics::IR-1.5, Kestrel-Logistics::IR-1.10, Kestrel-Logistics::VRM-1.8]\",\n  \"citations\": [\n    \"Kestrel-Logistics::VRM-1.7\",\n    \"Kestrel-Logistics::PRV-1.7\",\n    \"Kestrel-Logistics::IR-1.5\",\n    \"Kestrel-Logistics::IR-1.10\",\n    \"Kestrel-Logistics::VR", "citations": []}
+{"question_id": "QB-0337", "verdict": "yes", "answer": "[PRV-1.7]", "citations": ["[PRV-1.7]"]}
+{"question_id": "QB-0338", "verdict": "yes", "answer": "[IR-1.7] Critical suppliers and subprocessors undergo security questionnaire and ISO 27001/SOC 2 review at onboarding and every 12 months thereafter.", "citations": ["[IR-1.7]"]}
+{"question_id": "QB-0339", "verdict": "yes", "answer": "[AC-1.1, AC-1.6, VRM-1.10]", "citations": ["AC-1.1", "AC-1.6", "VRM-1.10"]}
+{"question_id": "QB-0340", "verdict": "yes", "answer": "PRV-1.1", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0342", "verdict": "yes", "answer": "PRV-1.7", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0341", "verdict": "no", "answer": "[Kestrel-Logistics::AC-1.1, Kestrel-Logistics::SEC-1.2]", "citations": ["Kestrel-Logistics::AC-1.1", "Kestrel-Logistics::SEC-1.2"]}
+{"question_id": "QB-0343", "verdict": "yes", "answer": "Kestrel Logistics Systems is certified to ISO/IEC 27001:2022 by [AC-1.1]", "citations": ["[AC-1.1]"]}
+{"question_id": "QB-0344", "verdict": "no", "answer": "None", "citations": ["PRV-1.6", "PRV-1.1"]}
+{"question_id": "QB-0345", "verdict": "yes", "answer": "[Kestrel-Logistics-1.4]", "citations": ["Kestrel-Logistics-1.4"]}
+{"question_id": "QB-0346", "verdict": "no", "answer": "Kestrel Logistics Systems does not have a specified target remediation SLA for Low-severity vulnerabilities.", "citations": ["IR-1.7", "SEC-1.2"]}
+{"question_id": "QB-0347", "verdict": "yes", "answer": "[AC-1.2, AC-1.3, AC-1.5]", "citations": ["AC-1.2", "AC-1.3", "AC-1.5"]}
+{"question_id": "QB-0348", "verdict": "yes", "answer": "[AC-1.3]. Customer-managed keys (BYOK) are not currently supported.", "citations": ["[AC-1.3]", "[kestrel-logistics]"]}
+{"question_id": "QB-0350", "verdict": "yes", "answer": "Kestrel Logistics Systems retains forensic evidence collected during a security incident for a minimum of 30 days, as specified in [IR-1.1].", "citations": ["[IR-1.1]"]}
+{"question_id": "QB-0351", "verdict": "no", "answer": "None", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0349", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"Kestrel Logistics Systems operates an Information Security Management System led by the Head of Information Security. Policies are reviewed and re-approved annually. [SEC-1.1] Security Management & Policy Cadence: Kestrel Logistics Systems operates an Information Security Management System led by the Head of Information Security. Policies are reviewed and re-approved annually. [AC-1.7] Access Reviews: Privileged production and database access is reviewed semi-annually (every 6 months) by system owners. [IR-1.9] IoT Fleet Compromise Containment: If a vehicle gateway certificate is suspected compromised, Kestrel can revoke the individual device X509 certificate in Azure IoT Hub within 15 minutes without disrupting the rest", "citations": []}
+{"question_id": "QB-0353", "verdict": "yes", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0352", "verdict": "no", "answer": "[Kestrel-Logistics-IR-1.7, Kestrel-Logistics-PRV-1.7, Kestrel-Logistics-VRM-1.10]", "citations": ["IR-1.7", "PRV-1.7", "VRM-1.10"]}
+{"question_id": "QB-0355", "verdict": "yes", "answer": "PRV-1.1", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0354", "verdict": "no", "answer": "See [IR-1.4] Backup Policy: Production Azure SQL and telemetry databases are backed up daily with AES-256 encryption and geo-redundant storage (GRS), retained for 14 days. [PRV-1.5] Telemetry & Personal Data Retention: Raw GPS telemetry is retained for 12 months by default (configurable up to 36 months for Enterprise).", "citations": ["[IR-1.4]", "[PRV-1.5]"]}
+{"question_id": "QB-0356", "verdict": "yes", "answer": "[SEC-1.9, PRV-1.1, PRV-1.6, SEC-1.2]", "citations": ["SEC-1.9", "PRV-1.1", "PRV-1.6", "SEC-1.2"]}
+{"question_id": "QB-0357", "verdict": "no", "answer": "[PRV-1.1, PRV-1.6]", "citations": ["PRV-1.1", "PRV-1.6"]}
+{"question_id": "QB-0358", "verdict": "no", "answer": "[AC-1.4] Password Policy: Local customer passwords must be at least 10 characters long, include mixed character classes, and are stored using PBKDF2-SHA256. Five consecutive failed login attempts trigger a 15-minute lockout.", "citations": ["[AC-1.4]"]}
+{"question_id": "QB-0359", "verdict": "unanswerable", "answer": "[]", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0001", "verdict": "yes", "answer": "AC-1.1", "citations": ["[AC-1.1]"]}
+{"question_id": "QB-0360", "verdict": "yes", "answer": "[AC-1.2, AC-1.3]", "citations": ["AC-1.2", "AC-1.3"]}
+{"question_id": "QB-0002", "verdict": "yes", "answer": "[AC-1.2], [SEC-1.8]", "citations": ["AC-1.2", "SEC-1.8"]}
+{"question_id": "QB-0003", "verdict": "yes", "answer": "[AC-1.3] [VRM-1.8] [PRV-1.7]", "citations": ["AC-1.3", "VRM-1.8", "PRV-1.7"]}
+{"question_id": "QB-0005", "verdict": "yes", "answer": "[AC-1.5].", "citations": ["[AC-1.5]"]}
+{"question_id": "QB-0004", "verdict": "yes", "answer": "[AC-1.4] Password Standards: At least 12 characters long, screened against known breached-password lists, and stored using Argon2id with per-user cryptographic salts. Account lockout triggers for 15 minutes after 5 consecutive failed attempts.", "citations": ["[AC-1.4]", "AC-1.4"]}
+{"question_id": "QB-0006", "verdict": "no", "answer": "[AC-1.6]", "citations": ["[AC-1.6]"]}
+{"question_id": "QB-0007", "verdict": "yes", "answer": "[AC-1.7], [AC-1.10]", "citations": ["AC-1.7", "AC-1.10"]}
+{"question_id": "QB-0008", "verdict": "yes", "answer": "[AC-1.8] No", "citations": ["AC-1.8"]}
+{"question_id": "QB-0009", "verdict": "yes", "answer": "[AC-1.9], [SEC-1.3], [AC-1.2]", "citations": ["AC-1.9", "SEC-1.3", "AC-1.2"]}
+{"question_id": "QB-0010", "verdict": "no", "answer": "[AC-1.10, PRV-1.5, SEC-1.12, IR-1.2, SEC-1.9]", "citations": ["AC-1.10", "PRV-1.5", "SEC-1.12", "IR-1.2", "SEC-1.9"]}
+{"question_id": "QB-0011", "verdict": "yes", "answer": "[AC-1.2] Multi-Factor Authentication (MFA), [PRV-1.2] Lawful Basis & Data Processing Agreement", "citations": ["AC-1.2", "PRV-1.2"]}
+{"question_id": "QB-0012", "verdict": "yes", "answer": "[AC-1.2] SMS-based OTP is prohibited for workforce accounts.", "citations": ["[AC-1.2]"]}
+{"question_id": "QB-0014", "verdict": "no", "answer": "[SEC-1.4, SEC-1.2, VRM-1.10, IR-1.10]", "citations": ["SEC-1.4", "SEC-1.2", "VRM-1.10", "IR-1.10"]}
+{"question_id": "QB-0013", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[SEC-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3, PRV-1.3,", "citations": []}
+{"question_id": "QB-0015", "verdict": "yes", "answer": "[SEC-1.9, PRV-1.10, AC-1.10, PRV-1.6, SEC-1.3]", "citations": ["SEC-1.9", "PRV-1.10", "AC-1.10", "PRV-1.6", "SEC-1.3"]}
+{"question_id": "QB-0016", "verdict": "no", "answer": "[PRV-1.12, PRV-1.12]", "citations": ["PRV-1.12", "PRV-1.12"]}
+{"question_id": "QB-0017", "verdict": "yes", "answer": "[SEC-1.7, SEC-1.7]", "citations": ["SEC-1.7"]}
+{"question_id": "QB-0018", "verdict": "yes", "answer": "[SEC-1.3, PRV-1.5, VRM-1.10]", "citations": ["AC-1.1", "PRV-1.5", "VRM-1.10"]}
+{"question_id": "QB-0019", "verdict": "no", "answer": "[AC-1.7] Periodic Access Reviews: Quarterly access reviews are performed for all production infrastructure, cloud IAM roles, and customer-data tools. Unverified or unused privileges are revoked within 5 business days of review completion.", "citations": ["[AC-1.7]"]}
+{"question_id": "QB-0021", "verdict": "no", "answer": "No, backups do not leave the EU before final purge.", "citations": ["PRV-1.10", "PRV-1.5"]}
+{"question_id": "QB-0020", "verdict": "yes", "answer": "[PRV-1.5, AC-1.4, AC-1.8, SEC-1.3, IR-1.2]", "citations": ["PRV-1.5", "AC-1.4", "AC-1.8", "SEC-1.3", "IR-1.2"]}
+{"question_id": "QB-0023", "verdict": "yes", "answer": "[SEC-1.6, IR-1.10]", "citations": ["[SEC-1.6]", "[IR-1.10]"]}
+{"question_id": "QB-0022", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-1.7, AC-", "citations": []}
+{"question_id": "QB-0024", "verdict": "yes", "answer": "[SEC-1.8, PRV-1.5, IR-1.5, AC-1.4, SEC-1.6]", "citations": ["AC-1.4", "PRV-1.5", "IR-1.5", "SEC-1.8", "SEC-1.6"]}
+{"question_id": "QB-0025", "verdict": "no", "answer": "[SEC-1.11, PRV-1.8]", "citations": ["SEC-1.11", "PRV-1.8"]}
+{"question_id": "QB-0027", "verdict": "yes", "answer": "Daily", "citations": ["AC-1.10"]}
+{"question_id": "QB-0026", "verdict": "yes", "answer": "The company's high-availability architecture is based on active-active core application tiers running across at least 3 AWS Availability Zones, targeting 99.95% monthly uptime, with real-time service health published on a public status page.", "citations": ["[IR-1.10]", "[SEC-1.5]", "[VRM-1.8]", "[VRM-1.3]", "[IR-1.6]"]}
+{"question_id": "QB-0028", "verdict": "yes", "answer": "[AC-1.1] Governance & Security Leadership: Northstar Ledger Inc. maintains a formal Information Security Management System (ISMS) overseen by the Chief Information Security Officer (CISO). Security policies are reviewed and approved by executive leadership at least annually and after any material architectural or regulatory change.", "citations": ["[AC-1.1]"]}
+{"question_id": "QB-0029", "verdict": "yes", "answer": "[SEC-1.5, SEC-1.6, SEC-1.8, SEC-1.9, SEC-1.11]", "citations": ["SEC-1.5", "SEC-1.6", "SEC-1.8", "SEC-1.9", "SEC-1.11"]}
+{"question_id": "QB-0030", "verdict": "yes", "answer": "[AC-1.1, SEC-1.3]", "citations": ["AC-1.1", "SEC-1.3"]}
+{"question_id": "QB-0031", "verdict": "yes", "answer": "[AC-1.2]", "citations": ["[AC-1.2]"]}
+{"question_id": "QB-0032", "verdict": "yes", "answer": "[AC-1.1, SEC-1.3]", "citations": ["[AC-1.1, SEC-1.3]", "PRV-1.3"]}
+{"question_id": "QB-0033", "verdict": "yes", "answer": "twice per year", "citations": ["IR-1.4", "IR-1.1"]}
+{"question_id": "QB-0035", "verdict": "yes", "answer": "[[IR-1.7], [IR-1.8]]", "citations": ["IR-1.7", "IR-1.8"]}
+{"question_id": "QB-0034", "verdict": "yes", "answer": "[AC-1.1, AC-1.5]", "citations": ["AC-1.1: [IR-1.5] Forensic Evidence Preservation", "AC-1.5: [IR-1.5] Forensic Evidence Preservation (same as IR-1.1, but with added emphasis on write-once forensic bucket)", "AC-1.5 is implied by the mention of 'write-once forensic bucket' in [IR-1.5]"]}
+{"question_id": "QB-0036", "verdict": "yes", "answer": "[[IR-1.8], [SEC-1.10], [IR-1.6], [IR-1.7], [AC-1.7]]", "citations": ["[IR-1.8]:", "[SEC-1.10]:", "[IR-1.6]:", "[IR-1.7]:", "[AC-1.7]:"]}
+{"question_id": "QB-0037", "verdict": "yes", "answer": "Within 5 business days", "citations": ["[IR-1.9]", "[IR-1.1]", "[IR-1.9]"]}
+{"question_id": "QB-0039", "verdict": "yes", "answer": "[PRV-1.1]", "citations": ["[PRV-1.1]"]}
+{"question_id": "QB-0038", "verdict": "yes", "answer": "[AC-1.10] Customer Support Access to Tenant Data: Every support access session is recorded in the customer-visible audit log.", "citations": ["[AC-1.10]"]}
+{"question_id": "QB-0040", "verdict": "yes", "answer": "[PRV-1.2, PRV-1.6, PRV-1.9]", "citations": ["PRV-1.2", "PRV-1.6", "PRV-1.9"]}
+{"question_id": "QB-0041", "verdict": "no", "answer": "[PRV-1.3, PRV-1.9, PRV-1.6]", "citations": ["PRV-1.3", "PRV-1.9", "PRV-1.6"]}
+{"question_id": "QB-0042", "verdict": "yes", "answer": "Within 15 days of receipt", "citations": ["[PRV-1.4]", "[AC-1.10]", "[AC-1.6]", "[AC-1.7]", "[SEC-1.8]"]}
+{"question_id": "QB-0043", "verdict": "yes", "answer": "[PRV-1.5, PRV-1.5]", "citations": ["PRV-1.5", "PRV-1.5"]}
+{"question_id": "QB-0044", "verdict": "yes", "answer": "[PRV-1.6] Cross-Border Data Transfers: International transfers of EEA/UK personal data rely on EU Standard Contractual Clauses (2021/914) backed by Transfer Impact Assessments (TIAs) and supplementary encryption measures.", "citations": ["[PRV-1.6]"]}
+{"question_id": "QB-0046", "verdict": "no", "answer": "[PRV-1.8, PRV-1.2, PRV-1.7]", "citations": ["PRV-1.8", "PRV-1.2", "PRV-1.7"]}
+{"question_id": "QB-0045", "verdict": "yes", "answer": "[PRV-1.7] Consent Management & Notice (DPDP & GDPR): Where Northstar Ledger collects personal data directly (such as marketing or workspace sign-up), clear, itemized notices are presented in plain English prior to collection, and consent can be withdrawn with equal ease via account preferences. [PRV-1.1] Data Protection Officer & Privacy Governance: Northstar Ledger has appointed a dedicated Data Protection Officer (DPO) responsible for overseeing GDPR, UK GDPR, CCPA/CPRA, and India DPDP Act 2023 compliance, reachable at privacy@northstarledger.example.", "citations": ["[PRV-1.7]", "[PRV-1.1]"]}
+{"question_id": "QB-0048", "verdict": "yes", "answer": "[PRV-1.10, PRV-1.9]", "citations": ["PRV-1.10", "PRV-1.9"]}
+{"question_id": "QB-0047", "verdict": "yes", "answer": "[PRV-1.9, PRV-1.1, PRV-1.6, PRV-1.8]", "citations": ["PRV-1.9", "PRV-1.1", "PRV-1.6", "PRV-1.8"]}
+{"question_id": "QB-0049", "verdict": "yes", "answer": "[SEC-1.1, SEC-1.7, SEC-1.9, VRM-1.8, VRM-1.7]", "citations": ["SEC-1.1", "SEC-1.7", "SEC-1.9", "VRM-1.8", "VRM-1.7"]}
+{"question_id": "QB-0050", "verdict": "yes", "answer": "[SEC-1.2, SEC-1.11, SEC-1.10, SEC-1.11, SEC-1.10, SEC-1.10]", "citations": ["SEC-1.2", "SEC-1.11", "SEC-1.10", "SEC-1.11", "SEC-1.10", "SEC-1.10"]}
+{"question_id": "QB-0051", "verdict": "yes", "answer": "[SEC-1.2, PRV-1.2, PRV-1.8, PRV-1.1, PRV-1.2]", "citations": ["SEC-1.2", "PRV-1.2", "PRV-1.8", "PRV-1.1", "PRV-1.2"]}
+{"question_id": "QB-0052", "verdict": "yes", "answer": "[SEC-1.10, SEC-1.10, SEC-1.10]", "citations": ["SEC-1.10", "SEC-1.10", "SEC-1.10"]}
+{"question_id": "QB-0053", "verdict": "yes", "answer": "[AC-1.10] Pre-employment background checks are conducted for all full-time hires where permitted by local law.", "citations": ["[AC-1.10]"]}
+{"question_id": "QB-0054", "verdict": "no", "answer": "[PRV-1.8, PRV-1.3, PRV-1.5, PRV-1.3, PRV-1.3]", "citations": ["PRV-1.8", "PRV-1.3"]}
+{"question_id": "QB-0055", "verdict": "yes", "answer": "[PRV-1.9, PRV-1.10]", "citations": ["PRV-1.9", "PRV-1.10"]}
+{"question_id": "QB-0056", "verdict": "no", "answer": "[AC-1.1, AC-1.6, AC-1.9, IR-1.2, AC-1.7]", "citations": ["AC-1.1: [AC-1.1]", "AC-1.6: [AC-1.6]", "AC-1.9: [AC-1.9]", "IR-1.2: [AC-1.7]", "AC-1.7: [AC-1.7]"]}
+{"question_id": "QB-0058", "verdict": "yes", "answer": "Weekly", "citations": ["VRM-1.3", "VRM-1.8"]}
+{"question_id": "QB-0057", "verdict": "yes", "answer": "[AC-1.1, AC-1.3, AC-1.4, AC-1.5, AC-1.6, AC-1.8, AC-1.10]", "citations": ["AC-1.1: [AC-1.1-1, AC-1.1-2, AC-1.1-3, AC-1.1-4, AC-1.1-5, AC-1.1-6, AC-1.1-7, AC-1.1-8, AC-1.1-9, AC-1.1-10]"]}
+{"question_id": "QB-0059", "verdict": "yes", "answer": "Annually", "citations": ["VRM-1.4", "VRM-1.7"]}
+{"question_id": "QB-0060", "verdict": "no", "answer": "[PRV-1.10]", "citations": ["[PRV-1.10]"]}
+{"question_id": "QB-0062", "verdict": "yes", "answer": "[AC-1.9]", "citations": ["AC-1.9"]}
+{"question_id": "QB-0061", "verdict": "yes", "answer": "[AC-1.6] Change Management & Rollback Controls: All production deployments follow automated CI/CD pipelines with canary rollouts, documented change tickets, and automated rollback triggers if error rates exceed defined thresholds.", "citations": ["[AC-1.6]"]}
+{"question_id": "QB-0063", "verdict": "yes", "answer": "VRM-1.2", "citations": ["AC-1.2", "AC-1.3"]}
+{"question_id": "QB-0064", "verdict": "yes", "answer": "[AC-1.9] Secrets Management: Production API keys, database credentials, and signing certificates are stored exclusively in AWS Secrets Manager. Hardcoding secrets in source code is prohibited and enforced via automated pre-commit and CI secret scanning.", "citations": ["[AC-1.9]"]}
+{"question_id": "QB-0065", "verdict": "yes", "answer": "[AC-1.9] Secrets Management: Production API keys, database credentials, and signing certificates are stored exclusively in AWS Secrets Manager. Hardcoding secrets in source code is prohibited and enforced via automated pre-commit and CI secret scanning.", "citations": ["AC-1.9", "VRM-1.9"]}
+{"question_id": "QB-0066", "verdict": "yes", "answer": "[PRV-1.10] Subprocessor Transparency: Northstar Ledger publishes an up-to-date list of authorized subprocessors on its public Trust Portal and provides enterprise customers at least 30 days advance email notice before onboarding a new subprocessor handling customer data.", "citations": ["PRV-1.10"]}
+{"question_id": "QB-0067", "verdict": "yes", "answer": "[AC-1.1, AC-1.2, AC-1.3, AC-1.4]", "citations": ["AC-1.1", "AC-1.2", "AC-1.3", "AC-1.4"]}
+{"question_id": "QB-0068", "verdict": "yes", "answer": "PRV-1.10", "citations": ["[PRV-1.10]"]}
+{"question_id": "QB-0069", "verdict": "yes", "answer": "[SEC-1.11, SEC-1.11]", "citations": ["SEC-1.11", "SEC-1.11"]}
+{"question_id": "QB-0071", "verdict": "no", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0070", "verdict": "yes", "answer": "[IR-1.2, VRM-1.8, VRM-1.7, VRM-1.5]", "citations": ["IR-1.2", "VRM-1.8", "VRM-1.7", "VRM-1.5"]}
+{"question_id": "QB-0072", "verdict": "no", "answer": "[AC-1.10]", "citations": ["[AC-1.10]"]}
+{"question_id": "QB-0073", "verdict": "no", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0074", "verdict": "yes", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0075", "verdict": "yes", "answer": "None", "citations": ["AC-1.1", "PRV-1.10"]}
+{"question_id": "QB-0076", "verdict": "yes", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0077", "verdict": "yes", "answer": "PRV-1.1", "citations": ["[PRV-1.1]"]}
+{"question_id": "QB-0079", "verdict": "no", "answer": "None", "citations": ["PRV-1.1", "PRV-1.2"]}
+{"question_id": "QB-0078", "verdict": "yes", "answer": "[PRV-1.10, SEC-1.2, VRM-1.8, VRM-1.5, PRV-1.8]", "citations": ["PRV-1.10", "SEC-1.2", "VRM-1.8", "VRM-1.5", "PRV-1.8"]}
+{"question_id": "QB-0081", "verdict": "yes", "answer": "[SEC-1.3, AC-1.10, AC-1.9]", "citations": ["AC-1.10", "AC-1.9"]}
+{"question_id": "QB-0080", "verdict": "no", "answer": "[AC-1.10, AC-1.2, AC-1.5, AC-1.1, SEC-1.12, AC-1.5]", "citations": ["AC-1.10", "AC-1.2", "AC-1.5", "AC-1.10", "SEC-1.12", "AC-1.5"]}
+{"question_id": "QB-0082", "verdict": "yes", "answer": "[SEC-1.9.2]", "citations": ["SEC-1.9"]}
+{"question_id": "QB-0083", "verdict": "no", "answer": "None", "citations": ["AC-1.2"]}
+{"question_id": "QB-0084", "verdict": "no", "answer": "None", "citations": ["PRV-1.8"]}
+{"question_id": "QB-0086", "verdict": "no", "answer": "[]", "citations": ["None"]}
+{"question_id": "QB-0085", "verdict": "yes", "answer": "[AC-1.2, AC-1.4, AC-1.5, PRV-1.8]", "citations": ["AC-1.2", "AC-1.4", "PRV-1.8"]}
+{"question_id": "QB-0087", "verdict": "yes", "answer": "[AC-1.5].Administrative production console sessions require re-authentication after 15 minutes of inactivity.", "citations": ["[AC-1.5]"]}
+{"question_id": "QB-0088", "verdict": "no", "answer": "[PRV-1.8, SEC-1.1, SEC-1.12]", "citations": ["PRV-1.8", "SEC-1.1", "SEC-1.12"]}
+{"question_id": "QB-0090", "verdict": "yes", "answer": "[AC-1.3] Subprocessor Transparency: Northstar Ledger publishes an up-to-date list of authorized subprocessors on its public Trust Portal and provides enterprise customers at least 30 days advance email notice before onboarding a new subprocessor handling customer data.", "citations": ["[AC-1.3]"]}
+{"question_id": "QB-0089", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"IR-1.1\",\n  \"citations\": [\"[IR-1.1] Incident Response Plan & Triage SLAs: Northstar Ledger maintains a documented Incident Response Plan (IRP) covering preparation, detection, containment, eradication, recovery, and post-incident review.\", \"[IR-1.1] Incident Response Plan & Triage SLAs: Northstar Ledger maintains an on-call retainer with an external digital forensics and incident response (DFIR) firm.\", \"[IR-1.1] Incident Response Plan & Triage SLAs: Northstar Ledger publishes a blameless Root Cause Analysis (RCA) detailing timeline, root cause, and tracked preventive action items.\", \"[IR-1", "citations": []}
+{"question_id": "QB-0181", "verdict": "yes", "answer": "[AC-1.1] Clinical RBAC & Minimum Necessary Standard: Access to patient records enforces granular Role-Based Access Control (RBAC) aligned with the HIPAA Minimum Necessary Standard, separating clinical staff, billing administrators, and platform engineers.", "citations": ["[AC-1.1]"]}
+{"question_id": "QB-0182", "verdict": "yes", "answer": "[AC-1.2, AC-1.7, AC-1.10, IR-1.7, SEC-1.9]", "citations": ["AC-1.2", "AC-1.7", "AC-1.10", "IR-1.7", "SEC-1.9"]}
+{"question_id": "QB-0183", "verdict": "yes", "answer": "[AC-1.3, PRV-1.10]", "citations": ["AC-1.3", "PRV-1.10"]}
+{"question_id": "QB-0185", "verdict": "yes", "answer": "[AC-1.5]. 15", "citations": ["[AC-1.5]"]}
+{"question_id": "QB-0184", "verdict": "yes", "answer": "[AC-1.4, AC-1.2, AC-1.4]", "citations": ["AC-1.4", "AC-1.2", "AC-1.4"]}
+{"question_id": "QB-0186", "verdict": "yes", "answer": "[AC-1.6] Break-Glass Emergency Access: Emergency break-glass access to production clinical environments requires dual approval, automatically alerts the CISO and Privacy Officer in real time, records full terminal session video, and expires within 2 hours.", "citations": ["[AC-1.6]"]}
+{"question_id": "QB-0187", "verdict": "yes", "answer": "[AC-1.7] Quarterly Access Certification: All workforce access to production AWS accounts, EHR integration pipelines, and support tools is certified quarterly; stale accounts inactive for 30 days are automatically disabled.", "citations": ["[AC-1.7]"]}
+{"question_id": "QB-0188", "verdict": "yes", "answer": "[AC-1.8]", "citations": ["[AC-1.8]"]}
+{"question_id": "QB-0190", "verdict": "yes", "answer": "[AC-1.10, SEC-1.4, AC-1.2, SEC-1.3]", "citations": ["AC-1.10", "SEC-1.4", "AC-1.2", "SEC-1.3"]}
+{"question_id": "QB-0189", "verdict": "no", "answer": "[AC-1.9], [PRV-1.3], [PRV-1.9]", "citations": ["AC-1.9: [AC-1.9] explicitly states that Veridian support staff cannot access live patient ePHI without explicit hospital authorization.", "PRV-1.3: [PRV-1.3] requires explicit consent and notice for direct patient scheduling portals, including Veridian's customer support staff.", "PRV-1.9: [PRV-1.9] requires customers to provide 45 days advance written notice of any new subprocessor, including Veridian's customer support staff, with an explicit right to object."]}
+{"question_id": "QB-0191", "verdict": "no", "answer": "Veridian-Healthops-AC-1.3", "citations": ["Veridian-Healthops-AC-1.3"]}
+{"question_id": "QB-0192", "verdict": "yes", "answer": "[AC-1.9, AC-1.5]", "citations": ["AC-1.9", "AC-1.5"]}
+{"question_id": "QB-0193", "verdict": "yes", "answer": "[SEC-1.3, AC-1.10]", "citations": ["AC-1.10", "SEC-1.3"]}
+{"question_id": "QB-0194", "verdict": "no", "answer": "[SEC-1.4, AC-1.10, VRM-1.2]", "citations": ["SEC-1.4", "AC-1.10", "VRM-1.2"]}
+{"question_id": "QB-0195", "verdict": "yes", "answer": "[SEC-1.5, PRV-1.8, PRV-1.1, PRV-1.2, PRV-1.3]", "citations": ["AC-1.1", "AC-1.1", "AC-1.1", "AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0196", "verdict": "no", "answer": "[AC-1.9] Patient ePHI is never used to train external or shared foundation models without explicit written opt-in and de-identification under HIPAA Safe Harbor.", "citations": ["[AC-1.9]"]}
+{"question_id": "QB-0197", "verdict": "yes", "answer": "[SEC-1.12] Decommissioned corporate laptops and storage media are sanitized in accordance with NIST SP 800-88 Rev. 1 Purge/Destroy standards with certificates of destruction retained for 6 years.", "citations": ["[SEC-1.12]"]}
+{"question_id": "QB-0198", "verdict": "yes", "answer": "[SEC-1.7, SEC-1.12, SEC-1.3, SEC-1.11, SEC-1.10]", "citations": ["SEC-1.7", "SEC-1.12", "SEC-1.3", "SEC-1.11", "SEC-1.10"]}
+{"question_id": "QB-0199", "verdict": "yes", "answer": "[PRV-1.10, SEC-1.11, SEC-1.1, SEC-1.2, SEC-1.3]", "citations": ["PRV-1.10", "SEC-1.11", "SEC-1.1", "SEC-1.2", "SEC-1.3"]}
+{"question_id": "QB-0200", "verdict": "yes", "answer": "Veridian-HealthOps-PRV-1.6", "citations": ["PRV-1.6"]}
+{"question_id": "QB-0202", "verdict": "yes", "answer": "[SEC-1.5, VRM-1.5, IR-1.4]", "citations": ["[SEC-1.5, SEC-1.6, VRM-1.5, IR-1.4]"]}
+{"question_id": "QB-0201", "verdict": "no", "answer": "[AC-1.9, SEC-1.10, AC-1.9, SEC-1.10, AC-1.9, SEC-1.11]", "citations": ["AC-1.9", "SEC-1.10", "AC-1.9", "SEC-1.10", "AC-1.9", "SEC-1.11"]}
+{"question_id": "QB-0204", "verdict": "yes", "answer": "[AC-1.1, [IR-1.7]]", "citations": ["AC-1.1", "IR-1.7"]}
+{"question_id": "QB-0203", "verdict": "yes", "answer": "[SEC-1.8, SEC-1.10, AC-1.9, AC-1.1, AC-1.1]", "citations": ["SEC-1.8", "SEC-1.10", "AC-1.9", "AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0205", "verdict": "yes", "answer": "[VRM-1.10, VRM-1.9, AC-1.2, SEC-1.7]", "citations": ["AC-1.2", "VRM-1.10", "VRM-1.9", "SEC-1.7"]}
+{"question_id": "QB-0206", "verdict": "yes", "answer": "Veridian-Healthops [SEC-1.10] and Veridian-Healthops [SEC-1.3] explicitly support the use of physical security measures, including badge-controlled access and visitor escort controls, to protect ePHI and patient personal data.", "citations": ["[SEC-1.10]", "[SEC-1.3]"]}
+{"question_id": "QB-0207", "verdict": "yes", "answer": "[VRM-1.8, SEC-1.10, SEC-1.12]", "citations": ["AC-1.1", "AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0208", "verdict": "yes", "answer": "[SEC-1.6, AC-1.1, SEC-1.10, VRM-1.2, IR-1.7]", "citations": ["AC-1.1", "SEC-1.6", "SEC-1.10", "VRM-1.2", "IR-1.7"]}
+{"question_id": "QB-0209", "verdict": "yes", "answer": "[PRV-1.8, SEC-1.5, PRV-1.5, SEC-1.10, SEC-1.11]", "citations": ["PRV-1.8", "SEC-1.5", "PRV-1.5", "SEC-1.10", "SEC-1.11"]}
+{"question_id": "QB-0210", "verdict": "yes", "answer": "IR-1.1", "citations": ["[IR-1.1] 24/7 Security Operations & Incident Response: Veridian operates a 24/7 Security Operations Center (SOC) with a formal Incident Response Plan. Severity-1 incidents involving potential ePHI exposure are triaged within 15 minutes.", "citations"]}
+{"question_id": "QB-0212", "verdict": "yes", "answer": "Semi-annual", "citations": ["IR-1.3"]}
+{"question_id": "QB-0211", "verdict": "yes", "answer": "Veridian notifies affected healthcare customers within 24 hours of confirming a security incident involving unauthorized access to ePHI or personal data, and supports regulatory notifications within 72 hours (GDPR Art. 33 / DPDP Act Sec. 8(6))", "citations": ["[IR-1.2]", "[PRV-1.2]", "[AC-1.9]", "[AC-1.8]"]}
+{"question_id": "QB-0214", "verdict": "yes", "answer": "[[IR-1.5]]", "citations": ["[IR-1.5]"]}
+{"question_id": "QB-0213", "verdict": "yes", "answer": "[AC-1.5, PRV-1.6, PRV-1.9, SEC-1.3]", "citations": ["AC-1.5", "PRV-1.6", "PRV-1.9", "SEC-1.3"]}
+{"question_id": "QB-0215", "verdict": "yes", "answer": "[[IR-1.6]]", "citations": ["[IR-1.6]"]}
+{"question_id": "QB-0216", "verdict": "yes", "answer": "[AC-1.1, AC-1.3]", "citations": ["AC-1.1", "AC-1.3"]}
+{"question_id": "QB-0217", "verdict": "yes", "answer": "[[IR-1.2]]", "citations": ["[IR-1.2]"]}
+{"question_id": "QB-0218", "verdict": "yes", "answer": "Veridian maintains a formal Business Continuity Plan (BCP) as stated in [IR-1.10].", "citations": ["[IR-1.10]"]}
+{"question_id": "QB-0219", "verdict": "yes", "answer": "[PRV-1.1, PRV-1.3, PRV-1.8]", "citations": ["PRV-1.1", "PRV-1.3", "PRV-1.8"]}
+{"question_id": "QB-0220", "verdict": "yes", "answer": "Veridian HealthOps will execute both a HIPAA BAA and a GDPR DPA with healthcare customers.", "citations": ["PRV-1.2", "PRV-1.9"]}
+{"question_id": "QB-0221", "verdict": "yes", "answer": "[PRV-1.3], [PRV-1.5], [PRV-1.8]", "citations": ["PRV-1.3", "PRV-1.5", "PRV-1.8"]}
+{"question_id": "QB-0222", "verdict": "yes", "answer": "Within 15 days", "citations": ["[PRV-1.4]", "[PRV-1.1]", "[AC-1.9]", "[AC-1.1]", "[SEC-1.8]"]}
+{"question_id": "QB-0223", "verdict": "yes", "answer": "[PRV-1.5, PRV-1.3, PRV-1.8, PRV-1.10]", "citations": ["PRV-1.5", "PRV-1.3", "PRV-1.8", "PRV-1.10"]}
+{"question_id": "QB-0225", "verdict": "yes", "answer": "[PRV-1.7]", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0224", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6, PRV-1.6", "citations": []}
+{"question_id": "QB-0227", "verdict": "no", "answer": "[PRV-1.5, PRV-1.3, PRV-1.4, IR-1.5, AC-1.9]", "citations": ["PRV-1.5", "PRV-1.3", "PRV-1.4", "IR-1.5", "AC-1.9"]}
+{"question_id": "QB-0226", "verdict": "unanswerable", "answer": "{\n  \"verdict\": \"yes\",\n  \"answer\": \"[PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9, PRV-1.9", "citations": []}
+{"question_id": "QB-0229", "verdict": "yes", "answer": "Monthly", "citations": ["[SEC-1.1]", "[PRV-1.1]"]}
+{"question_id": "QB-0228", "verdict": "no", "answer": "[PRV-1.8, PRV-1.3, PRV-1.6, PRV-1.3]", "citations": ["PRV-1.8", "PRV-1.3"]}
+{"question_id": "QB-0230", "verdict": "yes", "answer": "[SEC-1.1, VRM-1.4, IR-1.1, IR-1.2]", "citations": ["SEC-1.1", "VRM-1.4", "IR-1.1", "IR-1.2"]}
+{"question_id": "QB-0231", "verdict": "yes", "answer": "[SEC-1.2, SEC-1.2, SEC-1.2, SEC-1.2, SEC-1.2]", "citations": ["SEC-1.2"]}
+{"question_id": "QB-0233", "verdict": "yes", "answer": "[VRM-1.9] All software engineers complete annual OWASP Top 10 and secure healthcare API coding training.", "citations": ["[VRM-1.9]"]}
+{"question_id": "QB-0232", "verdict": "yes", "answer": "[SEC-1.9, AC-1.2, AC-1.7, VRM-1.9, IR-1.10]", "citations": ["AC-1.2", "AC-1.7", "SEC-1.9", "VRM-1.9", "IR-1.10"]}
+{"question_id": "QB-0234", "verdict": "yes", "answer": "[PRV-1.1, AC-1.7]", "citations": ["[PRV-1.1, AC-1.7]"]}
+{"question_id": "QB-0235", "verdict": "yes", "answer": "[VRM-1.1, VRM-1.2, SEC-1.5, SEC-1.10, VRM-1.8]", "citations": ["AC-1.1", "AC-1.1", "SEC-1.5", "SEC-1.10", "VRM-1.8"]}
+{"question_id": "QB-0236", "verdict": "yes", "answer": "[VRM-1.1, VRM-1.2, SEC-1.4, VRM-1.8, IR-1.7]", "citations": ["AC-1.1", "AC-1.1", "AC-1.1", "AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0237", "verdict": "yes", "answer": "[VRM-1.2, VRM-1.4]", "citations": ["VRM-1.2", "VRM-1.4"]}
+{"question_id": "QB-0238", "verdict": "yes", "answer": "[VRM-1.3, VRM-1.4]", "citations": ["VRM-1.3", "VRM-1.4"]}
+{"question_id": "QB-0239", "verdict": "yes", "answer": "Semi-annually (twice per year)", "citations": ["[VRM-1.4]", "[VRM-1.4]"]}
+{"question_id": "QB-0240", "verdict": "no", "answer": "Veridian HealthOps does not operate a public paid bug bounty program due to strict ePHI testing boundaries.", "citations": ["[IR-1.7]"]}
+{"question_id": "QB-0242", "verdict": "yes", "answer": "[VRM-1.8]", "citations": ["[VRM-1.8]"]}
+{"question_id": "QB-0241", "verdict": "yes", "answer": "[AC-1.6] Emergency security patches follow an expedited approval path with post-implementation review within 24 hours.", "citations": ["[AC-1.6]", "SEC-1.1"]}
+{"question_id": "QB-0243", "verdict": "yes", "answer": "VRM-1.2", "citations": ["VRM-1.2"]}
+{"question_id": "QB-0244", "verdict": "yes", "answer": "Within 24 hours", "citations": ["[VRM-1.5]", "[SEC-1.1]"]}
+{"question_id": "QB-0245", "verdict": "yes", "answer": "Within 24 hours", "citations": ["AC-1.1", "VRM-1.3"]}
+{"question_id": "QB-0246", "verdict": "yes", "answer": "[VRM-1.7, VRM-1.4, SEC-1.9]", "citations": ["AC-1.1", "AC-1.1", "AC-1.1"]}
+{"question_id": "QB-0247", "verdict": "yes", "answer": "[PRV-1.9][PRV-1.2][PRV-1.9][PRV-1.2]", "citations": ["PRV-1.9", "PRV-1.2", "PRV-1.9", "PRV-1.2"]}
+{"question_id": "QB-0248", "verdict": "yes", "answer": "[SEC-1.11, PRV-1.2, PRV-1.7, PRV-1.6, SEC-1.8]", "citations": ["SEC-1.11", "PRV-1.2", "PRV-1.7", "PRV-1.6", "SEC-1.8"]}
+{"question_id": "QB-0249", "verdict": "no", "answer": "[AC-1.7] Tier 3 low-risk vendors do not require annual HITRUST certification and penetration test review.", "citations": ["[AC-1.7]"]}
+{"question_id": "QB-0250", "verdict": "yes", "answer": "[AC-1.4]", "citations": ["[AC-1.4]"]}
+{"question_id": "QB-0251", "verdict": "yes", "answer": "[PRV-1.7]", "citations": ["[PRV-1.7]"]}
+{"question_id": "QB-0253", "verdict": "no", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0252", "verdict": "yes", "answer": "[PRV-1.9, PRV-1.7, AC-1.3, AC-1.10]", "citations": ["PRV-1.9", "PRV-1.7", "AC-1.3", "AC-1.10"]}
+{"question_id": "QB-0254", "verdict": "no", "answer": "See [PRV-1.10] De-Identification Standards: The aggregate coverage limit for cyber and medical malpractice insurance is not explicitly stated in this policy.", "citations": ["[PRV-1.10]"]}
+{"question_id": "QB-0256", "verdict": "yes", "answer": "PRV-1.7", "citations": ["PRV-1.7"]}
+{"question_id": "QB-0255", "verdict": "yes", "answer": "Veridian HealthOps Corp. has appointed a Chief Privacy Officer who also serves as EU DPO and designated India DPDP Act Grievance Officer, reachable at (123) 456-7890.", "citations": ["[PRV-1.1]", "[PRV-1.3]", "[PRV-1.7]"]}
+{"question_id": "QB-0257", "verdict": "yes", "answer": "AC-1.8", "citations": ["[AC-1.8]", "[AC-1.8]"]}
+{"question_id": "QB-0258", "verdict": "yes", "answer": "[AC-1.10] Customer EHR integration keys must rotate at least every 90 days.", "citations": ["[AC-1.10]"]}
+{"question_id": "QB-0259", "verdict": "no", "answer": "PRV-1.1", "citations": ["PRV-1.1"]}
+{"question_id": "QB-0260", "verdict": "no", "answer": "None", "citations": ["None"]}
+{"question_id": "QB-0261", "verdict": "no", "answer": "[]", "citations": ["Veridian HealthOps Corp. maintains a dedicated Security & Privacy Committee chaired by the CISO and Chief Privacy Officer (CPO), meeting monthly and reporting quarterly to the Board of Directors."]}
+{"question_id": "QB-0262", "verdict": "yes", "answer": "AC-1.1", "citations": ["AC-1.1"]}
+{"question_id": "QB-0263", "verdict": "yes", "answer": "AC-1.5", "citations": ["[AC-1.5]"]}
+{"question_id": "QB-0264", "verdict": "yes", "answer": "The exact achieved recovery time in Veridian's most recent semi-annual disaster recovery drill is not explicitly stated in the provided company policy excerpts.", "citations": ["[IR-1.6]", "[PRV-1.3]", "[AC-1.9]", "[PRV-1.7]"]}
+{"question_id": "QB-0265", "verdict": "yes", "answer": "[VRM-1.1, VRM-1.6]", "citations": ["AC-1.1", "AC-1.6"]}
+{"question_id": "QB-0266", "verdict": "yes", "answer": "Veridian-PRV-1.3", "citations": ["[PRV-1.3]", "[PRV-1.3]"]}
+{"question_id": "QB-0268", "verdict": "yes", "answer": "AC-1.8", "citations": ["[AC-1.8]"]}
+{"question_id": "QB-0267", "verdict": "yes", "answer": "[AC-1.2] Veridian notifies affected healthcare customers within 24 hours of confirming a security incident involving unauthorized access to ePHI or personal data, and supports regulatory notifications within 72 hours (GDPR Art. 33 / DPDP Act Sec. 8(6)) and HIPAA Breach Notification Rule timelines.", "citations": ["[AC-1.2]", "[AC-1.2]"]}
+{"question_id": "QB-0269", "verdict": "yes", "answer": "AC-1.1", "citations": ["AC-1.1"]}
+{"question_id": "QB-0270", "verdict": "yes", "answer": "Veridian completed 2 Data Protection Impact Assessments during calendar year 2026.", "citations": ["[PRV-1.7]", "[PRV-1.7]"]}

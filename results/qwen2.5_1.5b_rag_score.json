@@ -1,0 +1,116 @@
+{
+  "benchmark": "QuestionnaireBench",
+  "version": "1.0.0",
+  "evaluated_questions": 360,
+  "total_benchmark_questions": 360,
+  "missing_questions": 0,
+  "metrics": {
+    "composite_score": 65.85,
+    "overall_verdict_accuracy": 64.44,
+    "answerable_verdict_accuracy": 73.96,
+    "key_fact_recall": 70.08,
+    "citation_precision_micro": 83.71,
+    "citation_recall_micro": 78.92,
+    "citation_f1_micro": 81.24,
+    "citation_f1_macro": 85.67,
+    "unanswerable_refusal_accuracy": 26.39,
+    "hallucination_rate": 73.61,
+    "spurious_citation_rate_on_unanswerable": 73.61,
+    "fabricated_citation_rate": 0.0
+  },
+  "by_company": {
+    "heliovault-cloud": {
+      "answerable_count": 72,
+      "answerable_verdict_acc": 63.89,
+      "citation_macro_f1": 84.84,
+      "unanswerable_count": 18,
+      "unanswerable_refusal_acc": 11.11
+    },
+    "kestrel-logistics": {
+      "answerable_count": 72,
+      "answerable_verdict_acc": 73.61,
+      "citation_macro_f1": 88.43,
+      "unanswerable_count": 18,
+      "unanswerable_refusal_acc": 33.33
+    },
+    "northstar-ledger": {
+      "answerable_count": 72,
+      "answerable_verdict_acc": 76.39,
+      "citation_macro_f1": 81.81,
+      "unanswerable_count": 18,
+      "unanswerable_refusal_acc": 44.44
+    },
+    "veridian-healthops": {
+      "answerable_count": 72,
+      "answerable_verdict_acc": 81.94,
+      "citation_macro_f1": 87.59,
+      "unanswerable_count": 18,
+      "unanswerable_refusal_acc": 16.67
+    }
+  },
+  "by_domain": {
+    "access_control": {
+      "answerable_count": 48,
+      "answerable_verdict_acc": 70.83,
+      "citation_macro_f1": 86.46,
+      "unanswerable_count": 7,
+      "unanswerable_refusal_acc": 0.0
+    },
+    "encryption_data": {
+      "answerable_count": 36,
+      "answerable_verdict_acc": 80.56,
+      "citation_macro_f1": 82.13,
+      "unanswerable_count": 5,
+      "unanswerable_refusal_acc": 0.0
+    },
+    "governance_risk": {
+      "answerable_count": 28,
+      "answerable_verdict_acc": 67.86,
+      "citation_macro_f1": 80.6,
+      "unanswerable_count": 18,
+      "unanswerable_refusal_acc": 27.78
+    },
+    "incident_bcp": {
+      "answerable_count": 36,
+      "answerable_verdict_acc": 91.67,
+      "citation_macro_f1": 89.81,
+      "unanswerable_count": 7,
+      "unanswerable_refusal_acc": 57.14
+    },
+    "network_infra": {
+      "answerable_count": 32,
+      "answerable_verdict_acc": 75.0,
+      "citation_macro_f1": 79.38,
+      "unanswerable_count": 8,
+      "unanswerable_refusal_acc": 25.0
+    },
+    "privacy_rights": {
+      "answerable_count": 40,
+      "answerable_verdict_acc": 85.0,
+      "citation_macro_f1": 94.17,
+      "unanswerable_count": 9,
+      "unanswerable_refusal_acc": 22.22
+    },
+    "sdlc_vuln": {
+      "answerable_count": 40,
+      "answerable_verdict_acc": 70.0,
+      "citation_macro_f1": 86.0,
+      "unanswerable_count": 11,
+      "unanswerable_refusal_acc": 18.18
+    },
+    "vendor_risk": {
+      "answerable_count": 28,
+      "answerable_verdict_acc": 42.86,
+      "citation_macro_f1": 83.16,
+      "unanswerable_count": 7,
+      "unanswerable_refusal_acc": 57.14
+    }
+  },
+  "run_metadata": {
+    "model": "qwen2.5_1.5b_rag",
+    "mode": "rag",
+    "top_k": 5,
+    "json_schema": true,
+    "elapsed_seconds": 1257.09
+  }
+}

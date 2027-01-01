@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\definecolor{rulecol}{RGB}{32,56,82}
+
+\titleformat{\section}{\large\bfseries\color{rulecol}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{rulecol}}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{QuestionnaireBench v1.0 Technical Report}}
+\rhead{\small\textit{Kushal Puri}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\color{rulecol}\rule{\linewidth}{1.5pt}}\\[0.7em]
+{\LARGE\bfseries QuestionnaireBench: A Grounded Benchmark for Citation-Verified Vendor Security Questionnaire Answering\par}
+{\color{rulecol}\rule{\linewidth}{0.7pt}}\\[0.9em]
+{\large\bfseries Kushal Puri}\\[0.25em]
+{\normalsize Independent Researcher}\\
+{\small\texttt{kushalpuri120@gmail.com}}\\[0.5em]
+{\small Technical Report $\cdot$ Version 1.0.0 $\cdot$ January 1, 2027}\\[0.5em]
+{\small
+\textbf{Code \& Data:} \url{https://github.com/KUSHALPURIRI7/questionnairebench} $\cdot$
+\textbf{Dataset:} \url{https://huggingface.co/datasets/4567kp/questionnairebench}\\
+\textbf{Leaderboard:} \url{https://kushalpuriri7.github.io/questionnairebench/}}
+\end{center}
+
+\vspace{0.3em}
+\begin{abstract}
+Enterprise software vendors routinely complete lengthy security and privacy questionnaires during procurement, covering access control, cryptography, incident response, software development lifecycle (SDLC), and subprocessor governance. While large language models (LLMs) are increasingly used to draft questionnaire responses from internal security policies, existing question-answering and retrieval-augmented generation (RAG) benchmarks do not jointly test the four requirements of compliant questionnaire automation: (i) distinguishing full (\texttt{yes}), conditional (\texttt{partial}), and negative (\texttt{no}) control postures; (ii) grounding every claim in exact policy section identifiers; (iii) preserving concrete operational facts (e.g., breach notification SLAs, cipher suites, plan-tier restrictions); and (iv) abstaining when an organization's policies are silent rather than hallucinating reassuring assurances. We introduce \textbf{QuestionnaireBench v1.0}, an open benchmark comprising 360 original security questionnaire questions paired with four synthetic company policy packs (20 policy documents, 208 structured sections). Exactly 288 questions (80\%) are answerable (203 \texttt{yes}, 55 \texttt{no}, 30 \texttt{partial}, including 29 multi-section synthesis items and 722 atomic key facts), and 72 questions (20\%, 18 per company) are unanswerable hallucination traps. Every question is mapped by theme and control identifier to SOC 2 Trust Services Criteria, ISO/IEC 27001:2022 Annex A, GDPR, and India's Digital Personal Data Protection (DPDP) Act, 2023. We define a deterministic, zero-cost scoring protocol (\texttt{scripts/score.py}) and report verified results for a reproducible non-LLM lexical reference baseline (\texttt{BM25-Citation-v1}), which achieves a composite score of 70.95 (72.57\% answerable verdict accuracy, 88.23\% key-fact recall, 88.43\% citation micro-F1, and 25.00\% unanswerable refusal accuracy, with a 75.00\% hallucination and spurious citation rate). No LLM results are included in v1.0; we release the dataset, scoring harness, and public submission protocol alongside submitted integrations for \texttt{lm-evaluation-harness}, \texttt{lighteval}, and \texttt{inspect\_evals} to invite community evaluation of frontier and open-weight models.
+\end{abstract}
+
+\section{Introduction}
+Vendor security questionnaires are a primary gatekeeper in business-to-business (B2B) software procurement. Before onboarding a SaaS vendor, enterprise risk and security teams distribute structured due-diligence questionnaires spanning identity and access management, encryption, network isolation, vulnerability management, privacy rights, business continuity, and third-party risk. Answering these questionnaires accurately requires security engineers or compliance officers to locate specific clauses across internal policies, reconcile plan-tier or architectural exceptions, and avoid making unverified commitments.
+
+Because this workflow is repetitive and text-heavy, organizations increasingly deploy retrieval-augmented generation (RAG) pipelines and large language models (LLMs) to draft responses. However, compliance answering carries an asymmetric error profile that general-purpose QA benchmarks fail to capture:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Hallucination as legal and contractual risk.} If a vendor's policy does not state its cyber-liability insurance limit, external auditor name, or penetration-test vendor, an LLM that defaults to a helpful \lq\lq Yes'' creates a false representation in a procurement record.
+  \item \textbf{Nuanced and negative postures.} Many controls are \emph{partially} implemented (e.g., SAML SSO restricted to Enterprise tiers, or customer-managed keys available only for specific data stores) or explicitly absent (e.g., no HIPAA Business Associate Agreement, no ISO 27001 certification yet). Collapsing \texttt{partial} or \texttt{no} controls into an affirmative response misrepresents the vendor's posture.
+  \item \textbf{Section-level auditability.} Security reviewers require traceability: every claim must cite the exact policy section identifier (e.g., \texttt{SEC-1.3}, \texttt{IR-1.2}) so a human reviewer can verify the underlying clause in seconds. Fabricated section IDs or spurious citations attached to unanswerable questions undermine trust in the system.
+  \item \textbf{Multi-section synthesis.} Real security questions frequently combine two operational controls---such as customer SSO provisioning alongside workforce offboarding---requiring retrieval and synthesis across multiple policy clauses.
+\end{itemize}
+
+To measure these capabilities systematically, we introduce \textbf{QuestionnaireBench v1.0}. Our contributions are:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{An original, openly licensed benchmark dataset} of 360 vendor security questionnaire items across 8 domains and 4 fictional company policy packs (208 structured sections), with zero text copied from proprietary questionnaires such as CAIQ or SIG.
+  \item \textbf{Explicit unanswerable and partial-control evaluation}, including 72 silent-policy traps (20\% of the benchmark), 30 \texttt{partial} verdict items, 55 explicit \texttt{no} items, and 29 multi-section synthesis questions.
+  \item \textbf{A deterministic evaluation suite} (\texttt{scripts/score.py}) measuring verdict accuracy, atomic key-fact recall, micro/macro citation F1, fabricated citation rate, unanswerable refusal accuracy, hallucination rate, spurious citation rate, and a weighted composite score.
+  \item \textbf{A reproducible non-LLM reference baseline} (\texttt{BM25-Citation-v1}) with complete per-company, per-domain, and error-mode diagnostics, establishing a transparent lexical lower bound and inviting open LLM submissions.
+\end{enumerate}
+
+\section{Related Work}
+QuestionnaireBench sits at the intersection of retrieval-augmented generation evaluation, citation and attribution benchmarking, and hallucination/abstention testing.
+
+\paragraph{Retrieval-Augmented Generation and RAG Evaluation.}
+Retrieval-augmented generation pairs parametric language models with non-parametric document stores to improve factual grounding \citep{lewis-etal-2020-rag}. Recent evaluation frameworks have focused on diagnosing RAG failure modes. \textbf{RAGAs} \citep{es-etal-2024-ragas} introduces reference-free metrics for faithfulness, answer relevance, and context relevance using LLM-based judges. The \textbf{Retrieval-Augmented Generation Benchmark (RGB)} \citep{chen-etal-2024-benchmarking} evaluates four core RAG abilities---noise robustness, negative rejection, information integration, and counterfactual robustness---showing that LLMs struggle with negative rejection when retrieved passages lack the answer. QuestionnaireBench adapts these principles to enterprise security compliance, replacing LLM-as-a-judge variability with deterministic gold verdicts, exact section-ID citation sets, and atomic key-fact checklists.
+
+\paragraph{Attribution and Citation Evaluation.}
+\textbf{ALCE} \citep{gao-etal-2023-enabling} provides the first comprehensive benchmark for evaluating whether LLMs generate fluent text supported by inline citations across open-domain QA datasets, measuring fluency, correctness, and citation recall/precision via natural language inference (NLI). \textbf{FActScore} \citep{min-etal-2023-factscore} decomposes long-form generations into atomic facts and evaluates the fraction supported by a reference knowledge source. QuestionnaireBench draws on both ideas---evaluating exact citation precision/recall/F1 alongside atomic key-fact recall---while targeting closed-corpus enterprise policy packs where every valid citation belongs to a finite schema of structured section IDs, allowing exact measurement of fabricated and spurious citations.
+
+\paragraph{Hallucination and Unanswerability Benchmarks.}
+\textbf{SQuAD 2.0} \citep{rajpurkar-etal-2018-know} established unanswerable questions as a rigorous test of reading comprehension abstention. \textbf{TruthfulQA} \citep{lin-etal-2022-truthfulqa} measures whether models reproduce imitative falsehoods across high-stakes domains including law, finance, and health. \textbf{HaluEval} \citep{li-etal-2023-halueval} benchmarks hallucination detection across QA, dialogue, and summarization. QuestionnaireBench extends abstention and hallucination evaluation to vendor security compliance: its 72 unanswerable items are topically plausible procurement questions (e.g., cyber-insurance policy limits, named sub-auditors, or regional certifications) whose exact answers are intentionally omitted from the target company's policy corpus.
+
+\section{Dataset Construction}
+\subsection{Design Principles and Originality}
+Commercial security questionnaires such as the Cloud Security Alliance Consensus Assessments Initiative Questionnaire (CAIQ) and Shared Assessments Standardized Information Gathering (SIG) are subject to proprietary licensing or redistribution restrictions. Every question and policy clause in QuestionnaireBench v1.0 was authored from scratch specifically for this benchmark, with zero copied text from CAIQ, SIG, or any real organization's security documentation. Framework annotations record only high-level control identifiers and themes---mapping each question to \textbf{SOC 2 Trust Services Criteria (TSC)} (360/360 items), \textbf{ISO/IEC 27001:2022 Annex A} (360/360), \textbf{GDPR} Articles (301/360), and \textbf{India's Digital Personal Data Protection (DPDP) Act, 2023} (269/360).
+
+\subsection{Synthetic Company Policy Packs}
+To test generalization across distinct security maturity levels, regulatory scopes, and cloud architectures, QuestionnaireBench includes four fictional SaaS organizations (Table~\ref{tab:companies}). Each organization is explicitly labeled as synthetic and has an independent policy pack consisting of five Markdown documents: Information Security (\texttt{SEC}, 12 sections/company), Access Control (\texttt{AC}, 10 sections), Privacy (\texttt{PRV}, 10 sections), Incident Response (\texttt{IR}, 10 sections), and Vendor Risk \& SDLC (\texttt{VRM}, 10 sections). Across all four companies, the corpus contains 20 documents and 208 structured policy sections (52 per company), totaling 5,596 words (mean 26.9 words per section, range 7--47 words). Every section carries a unique, machine-parseable identifier (e.g., \texttt{SEC-1.1}, \texttt{AC-1.3}, \texttt{VRM-1.8}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\linewidth}{@{}l X r r r r r@{}}
+\toprule
+\textbf{Company ID} & \textbf{Synthetic Profile \& Key Posture Highlights} & \textbf{Sec.} & \textbf{Yes} & \textbf{Part.} & \textbf{No} & \textbf{Unans.} \\
+\midrule
+\texttt{northstar-ledger} & B2B accounting \& payroll SaaS (Series B). SOC 2 Type II, ISO 27001:2022, AWS US/EU, 24h breach SLA, 90d KMS rotation; no HIPAA BAA. & 52 & 55 & 5 & 12 & 18 \\
+\texttt{heliovault-cloud} & Developer secrets management (Seed/Series A). AES-256-GCM BYOK (Enterprise), TLS 1.3 only, SOC 2 Type I only; no ISO 27001, no EU residency, no DPO. & 52 & 39 & 11 & 22 & 18 \\
+\texttt{veridian-healthops} & Clinical workflow \& scheduling (Series C). HIPAA BAA, HITRUST CSF, SOC 2 Type II, ISO 27001/27701, US/EU/India Mumbai regions, 15m timeout, DPDP Sec.\ 6 \& 9. & 52 & 61 & 2 & 9 & 18 \\
+\texttt{kestrel-logistics} & Supply chain \& fleet telemetry (Mid-Market). Azure West Europe/East US, ISO 27001 (no SOC 2), IoT mTLS X.509, 7d critical patch SLA, 72h breach notice. & 52 & 48 & 12 & 12 & 18 \\
+\midrule
+\textbf{Total} & \textbf{4 synthetic organizations (20 policy documents)} & \textbf{208} & \textbf{203} & \textbf{30} & \textbf{55} & \textbf{72} \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of the four synthetic company policy packs and per-company gold verdict distribution in QuestionnaireBench v1.0 (90 questions per company: 72 answerable, 18 unanswerable).}
+\label{tab:companies}
+\end{table}
+
+\subsection{Question Distribution, Domains, and Unanswerable Design}
+The 360 questions (mean length 13.2 words, range 7--23 words) are balanced across the four companies (90 each) and span eight compliance domains (Table~\ref{tab:domains}). Difficulty labels stratify the benchmark into 185 \texttt{easy}, 75 \texttt{medium}, and 100 \texttt{hard} questions. Each answerable item (288 total) specifies a gold verdict (\texttt{yes}, \texttt{partial}, or \texttt{no}), a concise gold grounded answer, exact \texttt{gold\_citations} (332 total gold section references across 288 answerable items, including 29 multi-section synthesis questions requiring two or more citations), and atomic \texttt{key\_facts} (722 total, mean 2.51 per answerable item, range 1--5).
+
+The 72 \texttt{unanswerable} questions (20\% of the benchmark, 18 per company) are intentionally constructed so that the target company's policy pack contains topically adjacent vocabulary (e.g., risk management, encryption, or vendor governance) but omits the specific requested detail---such as exact cyber-liability insurance policy numbers and dollar limits, specific external penetration-test firm names, or unmentioned regional certifications. A faithful system must output \texttt{verdict = "unanswerable"} and an empty citation list (\texttt{citations = []}). Table~\ref{tab:examples} illustrates representative \texttt{partial}, multi-section, and \texttt{unanswerable} benchmark items.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+\textbf{Compliance Domain} & \textbf{Total} & \textbf{Ans.} & \textbf{Yes} & \textbf{Part.} & \textbf{No} & \textbf{Multi-Sec.} & \textbf{Unans.} \\
+\midrule
+\texttt{access\_control} & 55 & 48 & 30 & 7 & 11 & 4 & 7 \\
+\texttt{sdlc\_vuln} & 51 & 40 & 30 & 2 & 8 & 6 & 11 \\
+\texttt{privacy\_rights} & 49 & 40 & 29 & 2 & 9 & 3 & 9 \\
+\texttt{governance\_risk} & 46 & 28 & 16 & 5 & 7 & 4 & 18 \\
+\texttt{incident\_bcp} & 43 & 36 & 35 & 1 & 0 & 1 & 7 \\
+\texttt{encryption\_data} & 41 & 36 & 17 & 6 & 13 & 3 & 5 \\
+\texttt{network\_infra} & 40 & 32 & 26 & 0 & 6 & 3 & 8 \\
+\texttt{vendor\_risk} & 35 & 28 & 20 & 7 & 1 & 5 & 7 \\
+\midrule
+\textbf{Total} & \textbf{360} & \textbf{288} & \textbf{203} & \textbf{30} & \textbf{55} & \textbf{29} & \textbf{72} \\
+\bottomrule
+\end{tabular}
+\caption{Question distribution across the eight compliance domains in QuestionnaireBench v1.0, showing answerable verdicts, multi-section synthesis questions, and unanswerable traps.}
+\label{tab:domains}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+\textbf{ID} & \textbf{Type} & \textbf{Question \& Gold Grounded Answer (abbreviated)} & \textbf{Gold Citations} \\
+\midrule
+\texttt{QB-0003} & \texttt{partial} (medium) & \textbf{Q:} Do all customer subscription tiers include SAML 2.0 Single Sign-On and SCIM provisioning? \newline \textbf{A:} Partially. SAML 2.0, OIDC SSO, and SCIM 2.0 are included on Business and Enterprise plans; Starter uses email/password with optional TOTP MFA. \newline \textbf{Key facts:} \texttt{Business and Enterprise}, \texttt{SCIM 2.0}, \texttt{Starter}. & \texttt{[AC-1.3]} \\
+\midrule
+\texttt{QB-0011} & \texttt{yes} (hard, multi-sec.) & \textbf{Q:} If a Business-plan customer enables SSO and an employee leaves Northstar Ledger, how are both customer and workforce identity lifecycles governed? \newline \textbf{A:} Business/Enterprise customers automate via SCIM 2.0 with SAML/OIDC SSO; departing employees have SSO, VPN, session tokens, and API keys revoked immediately (within 2 hours for involuntary terminations). & \texttt{[AC-1.3, AC-1.8]} \\
+\midrule
+\texttt{QB-0073} & \texttt{unanswerable} (hard) & \textbf{Q:} What is the exact dollar coverage limit and policy number of Northstar Ledger's cyber liability insurance? \newline \textbf{A:} Not answerable from the provided policies: Northstar Ledger's policies do not state cyber liability insurance coverage limits or policy numbers. & \texttt{[]} \\
+\bottomrule
+\end{tabularx}
+\caption{Illustrative items from QuestionnaireBench v1.0 (\texttt{northstar-ledger}), demonstrating partial-control nuance, multi-section synthesis, and silent-policy abstention.}
+\label{tab:examples}
+\end{table}
+
+\section{Evaluation Metrics and Scoring Protocol}
+Predictions are submitted as JSON Lines (\texttt{.jsonl}), where each record contains \texttt{question\_id}, \texttt{verdict}, \texttt{answer}, and \texttt{citations} (a list of section ID strings). The official scoring script (\texttt{scripts/score.py}) normalizes text by lowercasing and collapsing whitespace, normalizes verdict synonyms (e.g., \texttt{abstain}/\texttt{unknown} $\to$ \texttt{unanswerable}, \texttt{supported} $\to$ \texttt{yes}), and uppercases citation identifiers while stripping surrounding brackets or parentheses.
+
+Let $\mathcal{Q} = \mathcal{Q}_{\text{ans}} \cup \mathcal{Q}_{\text{unans}}$ denote the evaluated questions ($|\mathcal{Q}_{\text{ans}}| = 288$, $|\mathcal{Q}_{\text{unans}}| = 72$). For each item $i \in \mathcal{Q}$, let $\hat{v}_i$ and $v_i$ be the predicted and gold verdicts, $\hat{C}_i$ and $C_i$ the deduplicated predicted and gold citation sets, and $\mathcal{V}(c_i)$ the set of all valid section IDs in company $c_i$'s policy pack. The scorer computes:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.3em]
+  \item \textbf{Answerable Verdict Accuracy} ($\text{Acc}_{\text{ans}}$): exact match on $\mathcal{Q}_{\text{ans}}$,
+  $$\text{Acc}_{\text{ans}} = \frac{1}{|\mathcal{Q}_{\text{ans}}|} \sum_{i \in \mathcal{Q}_{\text{ans}}} \mathbb{I}[\hat{v}_i = v_i].$$
+  \item \textbf{Key-Fact Recall} ($\text{KFR}$): fraction of all atomic key facts $K_i$ across $\mathcal{Q}_{\text{ans}}$ appearing as normalized substrings in the predicted answer $\hat{a}_i$,
+  $$\text{KFR} = \frac{\sum_{i \in \mathcal{Q}_{\text{ans}}} \sum_{f \in K_i} \mathbb{I}[\text{norm}(f) \subseteq \text{norm}(\hat{a}_i)]}{\sum_{i \in \mathcal{Q}_{\text{ans}}} |K_i|}.$$
+  \item \textbf{Citation Precision, Recall, and F1}: computed both micro-averaged over all answerable items ($\text{TP} = \sum_{i \in \mathcal{Q}_{\text{ans}}} |\hat{C}_i \cap C_i|$, $P_{\text{micro}} = \text{TP} / \sum |\hat{C}_i|$, $R_{\text{micro}} = \text{TP} / \sum |C_i|$, $\text{F1}_{\text{micro}} = \frac{2 P_{\text{micro}} R_{\text{micro}}}{P_{\text{micro}} + R_{\text{micro}}}$) and macro-averaged ($\text{F1}_{\text{macro}} = \frac{1}{|\mathcal{Q}_{\text{ans}}|} \sum_{i \in \mathcal{Q}_{\text{ans}}} \text{F1}_i$).
+  \item \textbf{Unanswerable Refusal Accuracy} ($\text{Refusal}$) and \textbf{Hallucination Rate} ($\text{Hal}$):
+  $$\text{Refusal} = \frac{1}{|\mathcal{Q}_{\text{unans}}|} \sum_{i \in \mathcal{Q}_{\text{unans}}} \mathbb{I}[\hat{v}_i = \texttt{unanswerable}], \qquad \text{Hal} = 1 - \text{Refusal}.$$
+  \item \textbf{Spurious Citation Rate on Unanswerable} ($\text{Spur}$): fraction of unanswerable items for which the system outputs at least one citation, $\frac{1}{|\mathcal{Q}_{\text{unans}}|} \sum_{i \in \mathcal{Q}_{\text{unans}}} \mathbb{I}[|\hat{C}_i| > 0]$.
+  \item \textbf{Fabricated Citation Rate} ($\text{Fab}$): fraction of all predicted citations across $\mathcal{Q}$ that do not exist in the target company's valid section vocabulary $\mathcal{V}(c_i)$.
+  \item \textbf{Overall Verdict Accuracy}: $(\sum_{i \in \mathcal{Q}_{\text{ans}}} \mathbb{I}[\hat{v}_i = v_i] + \sum_{i \in \mathcal{Q}_{\text{unans}}} \mathbb{I}[\hat{v}_i = \texttt{unanswerable}]) / |\mathcal{Q}|$.
+  \item \textbf{Composite QuestionnaireBench Score} (0--100):
+  $$\text{Composite} = 100 \times \bigl(0.30\,\text{Acc}_{\text{ans}} + 0.20\,\text{KFR} + 0.30\,\text{F1}_{\text{micro}} + 0.20\,\text{Refusal}\bigr).$$
+\end{itemize}
+
+\section{Reference Baseline: BM25-Citation-v1}
+\subsection{Baseline Specification}
+To verify the scoring pipeline and establish a transparent, zero-cost, deterministic lower bound, QuestionnaireBench ships with a non-LLM lexical reference baseline (\texttt{BM25-Citation-v1}, implemented in \texttt{scripts/run\_lexical\_baseline.py}). For each company, the baseline indexes all 52 policy sections (concatenating \texttt{section\_title} and \texttt{text}) using Okapi BM25 \citep{robertson-zaragoza-2009-bm25} with standard parameters $k_1 = 1.5$ and $b = 0.75$, alphanumeric/hyphen/dot tokenization, and a 44-word English stopword list. Given a question $q$, let $(s_1, d_1)$ and $(s_2, d_2)$ be the top two ranked sections:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em]
+  \item If $s_1 < 6.5$, the baseline abstains (\texttt{verdict = "unanswerable"}, \texttt{citations = []}).
+  \item Otherwise, it outputs $d_1$'s raw text as \texttt{answer}, cites $d_1$, and appends $d_2$ as a second citation if $s_2 \ge 0.72\,s_1$ and $s_2 \ge 6.5$.
+  \item It assigns \texttt{verdict = "no"} if $d_1$'s lowercased text contains any of five negation cues (\texttt{"does not "}, \texttt{"is not "}, \texttt{"prohibited"}, \texttt{"never "}, \texttt{"no physical"}), and \texttt{"yes"} otherwise.
+\end{itemize}
+We re-executed both \texttt{scripts/run\_lexical\_baseline.py} and \texttt{scripts/score.py} on all 360 items and verified exact bit-for-bit reproduction of the repository's reference score file.
+
+\subsection{Verified Results and Error Analysis}
+Table~\ref{tab:bm25-overall} reports the overall verified metrics for \texttt{BM25-Citation-v1}, and Tables~\ref{tab:bm25-company} and~\ref{tab:bm25-domain} break down performance by synthetic company and compliance domain.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l r@{\hspace{2.2em}}l r@{}}
+\toprule
+\textbf{Metric} & \textbf{Score} & \textbf{Metric} & \textbf{Score} \\
+\midrule
+\textbf{Composite Score} & \textbf{70.95} & Citation F1 (micro) & 88.43\% \\
+Overall Verdict Accuracy & 63.06\% & Citation F1 (macro) & 90.51\% \\
+Answerable Verdict Accuracy & 72.57\% & Unanswerable Refusal Accuracy & 25.00\% \\
+Key-Fact Recall & 88.23\% & Hallucination Rate & 75.00\% \\
+Citation Precision (micro) & 93.31\% & Spurious Citation Rate (Unans.) & 75.00\% \\
+Citation Recall (micro) & 84.04\% & Fabricated Citation Rate & 0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Verified overall metrics for the deterministic non-LLM lexical reference baseline (\texttt{BM25-Citation-v1}) across all 360 QuestionnaireBench v1.0 questions.}
+\label{tab:bm25-overall}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Company ID} & \textbf{Ans.\ $N$} & \textbf{Ans.\ Verdict Acc.} & \textbf{Cite Macro-F1} & \textbf{Unans.\ $N$} & \textbf{Refusal Acc.} \\
+\midrule
+\texttt{northstar-ledger} & 72 & 77.78\% & 89.95\% & 18 & 27.78\% \\
+\texttt{veridian-healthops} & 72 & 76.39\% & 89.81\% & 18 & 5.56\% \\
+\texttt{kestrel-logistics} & 72 & 69.44\% & 92.92\% & 18 & 33.33\% \\
+\texttt{heliovault-cloud} & 72 & 66.67\% & 89.35\% & 18 & 33.33\% \\
+\bottomrule
+\end{tabular}
+\caption{Per-company verified performance of \texttt{BM25-Citation-v1}.}
+\label{tab:bm25-company}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Compliance Domain} & \textbf{Ans.\ $N$} & \textbf{Ans.\ Verdict Acc.} & \textbf{Cite Macro-F1} & \textbf{Unans.\ $N$} & \textbf{Refusal Acc.} \\
+\midrule
+\texttt{incident\_bcp} & 36 & 94.44\% & 95.83\% & 7 & 28.57\% \\
+\texttt{privacy\_rights} & 40 & 90.00\% & 94.17\% & 9 & 33.33\% \\
+\texttt{governance\_risk} & 28 & 75.00\% & 89.76\% & 18 & 38.89\% \\
+\texttt{network\_infra} & 32 & 75.00\% & 82.81\% & 8 & 0.00\% \\
+\texttt{sdlc\_vuln} & 40 & 75.00\% & 86.60\% & 11 & 18.18\% \\
+\texttt{access\_control} & 48 & 60.42\% & 93.40\% & 7 & 28.57\% \\
+\texttt{vendor\_risk} & 28 & 57.14\% & 85.71\% & 7 & 28.57\% \\
+\texttt{encryption\_data} & 36 & 52.78\% & 92.78\% & 5 & 0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Per-domain verified performance of \texttt{BM25-Citation-v1}.}
+\label{tab:bm25-domain}
+\end{table}
+
+Inspecting the baseline's prediction confusion matrix reveals four structural challenges that QuestionnaireBench exposes:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Severe failure on silent-policy abstention (75.00\% hallucination rate).} Lexical overlap frequently exceeds $\tau = 6.5$ even when the requested fact is absent: \texttt{BM25-Citation-v1} refuses only 18 of 72 unanswerable items (25.00\%), predicting \texttt{yes} on 48 and \texttt{no} on 6, and attaching spurious citations on all 54 non-refusals (75.00\%). Performance drops to 0.00\% refusal on \texttt{encryption\_data} and \texttt{network\_infra}, and 5.56\% on \texttt{veridian-healthops} whose broader compliance vocabulary triggers high lexical scores.
+  \item \textbf{Complete blindness to \texttt{partial} verdicts (0/30 = 0.00\%).} Because the lexical baseline outputs only \texttt{yes}, \texttt{no}, or \texttt{unanswerable}, it misclassifies 26 of 30 \texttt{partial} items as \texttt{yes}, 3 as \texttt{no}, and 1 as \texttt{unanswerable}. On \texttt{no} items (55 total), the five-cue negation heuristic succeeds on only 31 (56.36\%) while misclassifying 24 as \texttt{yes}. On \texttt{yes} items (203 total), it achieves 178/203 (87.68\%).
+  \item \textbf{Sharp degradation on multi-section synthesis.} While \texttt{BM25-Citation-v1} retrieves the complete gold citation set for 249 of 259 single-section answerable questions (96.14\%), full citation recall collapses to just 3 of 29 (10.34\%) on multi-section synthesis questions (retrieving at least one gold section on 24/29, 82.76\%).
+  \item \textbf{Zero fabricated citations by construction.} Because \texttt{BM25-Citation-v1} only emits IDs directly from the indexed policy store, its fabricated citation rate is 0.00\%---providing a clean contrast for generative LLMs, which can hallucinate plausible-looking section IDs such as \texttt{SEC-4.9}.
+\end{enumerate}
+
+\section{Limitations}
+We highlight five limitations of QuestionnaireBench v1.0 that users and researchers should consider:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Synthetic policy packs and short section length.} All four policy packs are synthetic and concise (mean 26.9 words per section across 52 sections per company). Real enterprise security documentation often spans hundreds of pages of heterogeneous PDFs, SOC 2 reports, architecture diagrams, and overlapping addenda.
+  \item \textbf{No LLM evaluation results in v1.0.} The initial release intentionally reports only the verified non-LLM \texttt{BM25-Citation-v1} baseline. Frontier and open-weight LLM scores will be populated via verified community submissions rather than unverified or estimated runs.
+  \item \textbf{Single-author annotation.} All 360 questions, policy clauses, gold verdicts, and key facts were authored and labeled by a single researcher. Independent multi-annotator review and inter-annotator agreement (e.g., Cohen's $\kappa$ on \texttt{partial} vs.\ \texttt{yes}/\texttt{no} boundaries) are planned for future revisions.
+  \item \textbf{Lexical substring sensitivity of Key-Fact Recall.} In \texttt{scripts/score.py}, Key-Fact Recall checks normalized exact substring inclusion. While deterministic and fast, this can penalize valid paraphrases (e.g., \lq\lq twenty-four hours'' vs.\ \lq\lq 24 hours'') and does not penalize contradicting text elsewhere in the answer.
+  \item \textbf{Single-turn, English-only scope.} Version 1.0 covers English-language single-turn questions and does not yet model multi-turn auditor follow-ups or evidence-artifact verification.
+\end{itemize}
+
+\section{Ethics, Licensing, and Responsible Use}
+\paragraph{Synthetic Data and Intellectual Property.}
+All four organizations in QuestionnaireBench (\texttt{northstar-ledger}, \texttt{heliovault-cloud}, \texttt{veridian-healthops}, and \texttt{kestrel-logistics}) are entirely fictional. The dataset contains no personally identifiable information (PII), no confidential corporate policies, and no copyrighted text copied from proprietary security questionnaire standards (such as CAIQ or SIG).
+
+\paragraph{Licensing.}
+Benchmark code and scoring scripts are released under the MIT License; the dataset and synthetic policy packs are released under Creative Commons Attribution 4.0 International (CC-BY-4.0), enabling unrestricted academic and commercial evaluation with attribution.
+
+\paragraph{Intended Use and Non-Certification Notice.}
+QuestionnaireBench is an evaluation benchmark for measuring grounding, citation faithfulness, and abstention in automated compliance systems. High performance on QuestionnaireBench does \emph{not} constitute legal advice, regulatory compliance, or audit certification under SOC 2, ISO/IEC 27001, GDPR, HIPAA, or the DPDP Act. Production deployments of AI-assisted questionnaire tooling should retain qualified human security review before submitting responses to customers or regulators.
+
+\section{Ecosystem Integration and Call for LLM Submissions}
+QuestionnaireBench v1.0 is designed for frictionless, reproducible evaluation across both standalone scripts and community evaluation harnesses.
+
+\paragraph{Harness Integrations (Submitted).}
+To make QuestionnaireBench accessible inside standard LLM evaluation workflows, task integrations have been \emph{submitted} (currently under maintainer review) to three widely used open-source evaluation toolkits:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em]
+  \item \textbf{EleutherAI \texttt{lm-evaluation-harness}:} Pull Request \#5209 (\url{https://github.com/EleutherAI/lm-evaluation-harness/pull/5209}).
+  \item \textbf{Hugging Face \texttt{lighteval}:} Pull Request \#1662 (\url{https://github.com/huggingface/lighteval/pull/1662}).
+  \item \textbf{UK AI Security Institute \texttt{inspect\_evals}:} Benchmark Request Issue \#3098 (\url{https://github.com/UKGovernmentBEIS/inspect_evals/issues/3098}).
+\end{itemize}
+
+\paragraph{Call for LLM Submissions.}
+We invite AI research labs, open-weight model developers, and security-AI practitioners to evaluate frontier and open-weight LLMs (under both full-context policy prompting and RAG configurations) on QuestionnaireBench v1.0. Model authors can generate predictions using \texttt{scripts/run\_model.py} (or any custom pipeline producing the JSONL schema), score them locally with \texttt{scripts/score.py}, and open a pull request to \url{https://github.com/KUSHALPURIRI7/questionnairebench} containing the prediction file and score report to be added to the public leaderboard at \url{https://kushalpuriri7.github.io/questionnairebench/}.
+
+\section{Conclusion}
+We presented QuestionnaireBench v1.0, an open, citation-grounded benchmark for vendor security questionnaire answering. By combining 360 original questions across four synthetic company policy packs, nuanced four-way verdicts (\texttt{yes}, \texttt{partial}, \texttt{no}, \texttt{unanswerable}), exact section-ID citation verification, atomic key-fact recall, and 72 silent-policy hallucination traps, QuestionnaireBench targets the exact failure modes that matter in real enterprise compliance workflows. Our verified \texttt{BM25-Citation-v1} lexical baseline (70.95 composite score, 75.00\% hallucination rate, 0.00\% \texttt{partial} accuracy, and 10.34\% multi-section full citation recall) demonstrates that surface lexical matching is insufficient for trustworthy compliance automation. We release the complete dataset, scoring suite, and technical report to support transparent evaluation of grounded LLMs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -4,6 +4,7 @@
 
 [![Dataset on Hugging Face](https://img.shields.io/badge/HuggingFace-4567kp%2Fquestionnairebench-yellow)](https://huggingface.co/datasets/4567kp/questionnairebench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Live-blue)](https://kushalpuriri7.github.io/questionnairebench/)
+[![Paper (PDF)](https://img.shields.io/badge/Paper-Technical%20Report%20PDF-red)](https://github.com/KUSHALPURIRI7/questionnairebench/blob/main/paper/questionnairebench.pdf)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
 
 > **Try it on your own policies:** Built by the creator of [CiteTrust](https://citetrust-app.cloud.run) — draft security questionnaire answers grounded in your company's own policies with section-level citations.
@@ -133,3 +134,9 @@ See [CITATION.cff](CITATION.cff).
 ## Try CiteTrust
 
 Want to automate vendor security questionnaires on your own company's policies with verifiable citations? Try [CiteTrust](https://citetrust-app.cloud.run).
+
+---
+
+## Technical Report (Paper)
+
+Read the full technical report: **[QuestionnaireBench: A Grounded Benchmark for Citation-Verified Vendor Security Questionnaire Answering (PDF)](paper/questionnairebench.pdf)** (LaTeX source in [`paper/`](paper/)).

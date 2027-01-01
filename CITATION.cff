@@ -22,3 +22,15 @@ keywords:
   - iso27001
   - gdpr
   - dpdp
+preferred-citation:
+  type: report
+  title: "QuestionnaireBench: A Grounded Benchmark for Citation-Verified Vendor Security Questionnaire Answering"
+  authors:
+    - family-names: Puri
+      given-names: Kushal
+      email: kushalpuri120@gmail.com
+      affiliation: "Independent Researcher"
+  year: 2027
+  month: 1
+  version: "1.0.0"
+  url: "https://github.com/KUSHALPURIRI7/questionnairebench/blob/main/paper/questionnairebench.pdf"

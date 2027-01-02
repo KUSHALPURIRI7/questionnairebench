@@ -5,6 +5,7 @@
 [![Dataset on Hugging Face](https://img.shields.io/badge/HuggingFace-4567kp%2Fquestionnairebench-yellow)](https://huggingface.co/datasets/4567kp/questionnairebench)
 [![DOI](https://img.shields.io/badge/DOI-10.57967%2Fhf%2F13015-blue)](https://doi.org/10.57967/hf/13015)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Live-blue)](https://kushalpuriri7.github.io/questionnairebench/)
+[![HF Leaderboard Space](https://img.shields.io/badge/Leaderboard-Hugging%20Face%20Space-yellow)](https://huggingface.co/spaces/4567kp/questionnairebench-leaderboard)
 [![Paper (PDF)](https://img.shields.io/badge/Paper-Technical%20Report%20PDF-red)](https://github.com/KUSHALPURIRI7/questionnairebench/blob/main/paper/questionnairebench.pdf)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
 
@@ -59,6 +60,8 @@ Composite Score = 0.30 * Verdict_Acc_Ans + 0.20 * KeyFact_Recall + 0.30 * Citati
 ---
 
 ## Leaderboard & Verified Baselines (All 360 Questions)
+
+**Public leaderboard on Hugging Face:** [4567kp/questionnairebench-leaderboard](https://huggingface.co/spaces/4567kp/questionnairebench-leaderboard)
 
 All systems below were evaluated across all **360 questions** (288 answerable, 72 unanswerable) using the official deterministic scoring script (`scripts/score.py`). LLM runs use local `llama.cpp` (Q4\_K\_M, `temperature=0.0`, `seed=42`, JSON-schema grammar) with deterministic BM25 top-5 retrieval (`eval/run_llm.py`, which achieves **95.49%** full-gold-set recall on answerable items). Full predictions and score JSONs are in [`results/`](results/) and [`results/summary.csv`](results/summary.csv).
 
